@@ -1,444 +1,220 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order | Kota Raja Roti Gembong</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <style>
-        :root {
-            --kuning-roti: #FFC107;
-            --kuning-terang: #FFD54F;
-            --coklat-gelap: #3E2723;
-            --coklat-lumer: #5D4037;
-            --cream-adonan: #FFF8E1;
-            --merah-aksen: #E53935;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATTEA – Pendaftaran Peserta</title>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
-        body { 
-            font-family: 'Nunito', sans-serif; 
-            background-color: var(--coklat-gelap);
-            background-image: 
-                linear-gradient(45deg, var(--kuning-roti) 2px, transparent 2px),
-                linear-gradient(-45deg, var(--kuning-roti) 2px, transparent 2px);
-            background-size: 60px 60px;
-            background-position: 0 0, 30px 30px;
-            display: flex; justify-content: center; 
-            min-height: 100vh;
-        }
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600&display=swap"
+        rel="stylesheet">
 
-        h1, h2, h3, .judul-roti { font-family: 'Fredoka', sans-serif; }
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        .app-container {
-            width: 100%; max-width: 500px;
-            background-color: var(--cream-adonan);
-            position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.5);
-            min-height: 100vh; overflow-x: hidden;
-            display: flex; flex-direction: column;
-        }
-
-        header {
-            background-color: var(--kuning-roti); padding: 15px 25px;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 5px solid var(--coklat-gelap); z-index: 10;
-        }
-        
-        .logo-area { display: flex; align-items: center; gap: 10px; }
-        .logo-area img { height: 45px; object-fit: contain; filter: drop-shadow(0px 3px 0px rgba(62, 39, 35, 0.3)); }
-        
-        .header-btn {
-            background: var(--coklat-gelap); color: var(--kuning-roti);
-            border: 3px solid var(--coklat-lumer); padding: 8px 12px;
-            border-radius: 12px; font-size: 18px; cursor: pointer;
-            box-shadow: 0 4px 0 var(--coklat-lumer); transition: 0.1s;
-        }
-        .header-btn:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
-
-        .search-area { background-color: var(--coklat-lumer); padding: 20px 25px 30px 25px; position: relative; }
-        .search-box {
-            background: var(--cream-adonan); border: 4px solid var(--coklat-gelap);
-            border-radius: 20px; padding: 12px 20px; display: flex; align-items: center; gap: 15px;
-            box-shadow: 0 6px 0 var(--coklat-gelap);
-        }
-        .search-box input {
-            border: none; outline: none; width: 100%; background: transparent;
-            font-size: 16px; font-weight: 800; color: var(--coklat-gelap);
-            font-family: 'Fredoka', sans-serif;
-        }
-        .search-box input::placeholder { color: #A1887F; }
-        .search-box i { color: var(--coklat-lumer); font-size: 18px; }
-
-        .melted-drip {
-            width: 100%; height: 40px; background-color: var(--cream-adonan);
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 Q50,80 100,0 Q150,100 200,0 Q250,60 300,0 Q350,90 400,0 Q450,50 500,0 Q550,100 600,0 Q650,70 700,0 Q750,90 800,0 Q850,40 900,0 Q950,100 1000,0 L1000,0 L0,0 Z' fill='%235D4037'/%3E%3C/svg%3E");
-            background-size: 100% 100%; background-repeat: no-repeat; margin-top: -1px;
-        }
-
-        .main-content { padding: 20px 25px 100px 25px; background-color: var(--cream-adonan); flex-grow: 1; }
-        .catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        
-        .menu-card {
-            background: var(--kuning-roti); border: 4px solid var(--coklat-gelap);
-            border-radius: 20px; overflow: hidden; cursor: pointer;
-            box-shadow: 0 8px 0 var(--coklat-gelap); transition: all 0.15s ease;
-            display: flex; flex-direction: column;
-        }
-        .menu-card:hover { transform: translateY(2px); box-shadow: 0 6px 0 var(--coklat-gelap); }
-        .menu-card:active { transform: translateY(8px); box-shadow: 0 0 0 var(--coklat-gelap); }
-        
-        .menu-img-wrapper { border-bottom: 4px solid var(--coklat-gelap); background: #FFF; aspect-ratio: 1/1; padding: 10px; }
-        .menu-img-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-        
-        .menu-info { padding: 12px 10px; text-align: center; background: var(--kuning-terang); }
-        .judul-roti { font-size: 15px; color: var(--coklat-gelap); margin-bottom: 5px; line-height: 1.2; }
-        .harga-roti { font-size: 14px; font-weight: 800; color: var(--merah-aksen); background: white; padding: 4px 8px; border-radius: 10px; border: 2px solid var(--coklat-gelap); display: inline-block; }
-
-        .floating-cart {
-            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-            width: 90%; max-width: 440px; background: var(--merah-aksen); color: white;
-            padding: 15px 20px; border-radius: 20px; border: 4px solid var(--coklat-gelap);
-            box-shadow: 0 8px 0 var(--coklat-gelap);
-            display: flex; justify-content: space-between; align-items: center;
-            font-family: 'Fredoka', sans-serif; font-size: 18px; cursor: pointer; z-index: 100;
-            transition: 0.1s;
-        }
-        .floating-cart:active { transform: translateX(-50%) translateY(8px); box-shadow: 0 0 0 transparent; }
-
-        /* =========================================
-           TAMBAHAN FITUR: SIDEBAR, MODAL & ALERT
-           ========================================= */
-        .sidebar {
-            position: fixed; top: 0; right: -100%; width: 280px; height: 100%;
-            background: var(--coklat-gelap); border-left: 6px solid var(--kuning-roti);
-            z-index: 2000; transition: 0.4s ease; padding: 30px 20px;
-            color: var(--cream-adonan); display: flex; flex-direction: column; gap: 20px;
-        }
-        .sidebar.active { right: 0; }
-        .sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--coklat-lumer); padding-bottom: 15px; }
-        .sidebar-item { font-family: 'Fredoka', sans-serif; font-size: 18px; cursor: pointer; padding: 10px 0; display: flex; align-items: center; gap: 15px; }
-        
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(62, 39, 35, 0.7); z-index: 1500;
-            display: none; align-items: center; justify-content: center; padding: 20px;
-        }
-        
-        /* Modal Bawah (Checkout) */
-        .modal-bottom { align-items: flex-end; padding: 0; }
-        .modal-content {
-            background: var(--cream-adonan); width: 100%; max-width: 500px;
-            border-radius: 30px 30px 0 0; border: 6px solid var(--coklat-gelap); border-bottom: none;
-            padding: 25px; animation: slideUp 0.3s ease-out; max-height: 90vh; overflow-y: auto;
-        }
-        
-        /* Modal Tengah (Detail Menu & Alert) */
-        .modal-center-content {
-            background: var(--cream-adonan); width: 100%; max-width: 350px;
-            border-radius: 30px; border: 6px solid var(--coklat-gelap);
-            padding: 25px; text-align: center; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 10px 0 var(--coklat-gelap);
-        }
-
-        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        
-        .input-group { margin-bottom: 15px; text-align: left; }
-        .input-group label { display: block; font-size: 14px; font-weight: 800; color: var(--coklat-gelap); margin-bottom: 5px; }
-        .input-group input, .input-group select {
-            width: 100%; padding: 12px 15px; border: 3px solid var(--coklat-lumer);
-            border-radius: 12px; font-size: 15px; background: white; font-family: 'Nunito', sans-serif; outline: none;
-        }
-        
-        .flex-row { display: flex; gap: 10px; }
-        
-        .btn-submit {
-            background: var(--kuning-roti); color: var(--coklat-gelap); border: 4px solid var(--coklat-gelap);
-            width: 100%; padding: 15px; border-radius: 15px; font-family: 'Fredoka', sans-serif;
-            font-size: 18px; cursor: pointer; box-shadow: 0 6px 0 var(--coklat-gelap); margin-top: 10px; transition: 0.1s;
-        }
-        .btn-submit:active { transform: translateY(6px); box-shadow: 0 0 0 transparent; }
-        
-        .btn-icon {
-            background: var(--merah-aksen); color: white; border: 3px solid var(--coklat-gelap);
-            border-radius: 12px; padding: 0 20px; font-size: 18px; cursor: pointer;
-            box-shadow: 0 4px 0 var(--coklat-gelap); transition: 0.1s;
-        }
-        .btn-icon:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
-
-        @media (min-width: 768px) {
-            .app-container { max-width: 1000px; margin: 30px auto; border-radius: 30px; border: 8px solid var(--coklat-gelap); }
-            .catalog-grid { grid-template-columns: repeat(4, 1fr); gap: 25px; }
-            .floating-cart { max-width: 900px; }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <h2 data-lang="menu_title">Menu Tupi</h2>
-            <i class="fa-solid fa-xmark" style="font-size: 24px; cursor: pointer; color: var(--kuning-roti);" onclick="toggleSidebar()"></i>
-        </div>
-        <div class="sidebar-item"><i class="fa-brands fa-whatsapp"></i> <span data-lang="menu_cs">Customer Service</span></div>
-        <div class="sidebar-item"><i class="fa-solid fa-store"></i> <span data-lang="menu_about">Tentang Kami</span></div>
-    </div>
-
-    <div class="modal-overlay" id="detail-modal" onclick="tutupModal(event, 'detail-modal')">
-        <div class="modal-center-content">
-            <div style="display: flex; justify-content: flex-end; margin-bottom: 5px;">
-                <i class="fa-solid fa-xmark" style="font-size: 20px; cursor: pointer; color: var(--coklat-gelap);" onclick="document.getElementById('detail-modal').style.display='none'"></i>
-            </div>
-            <img id="detail-img" src="" style="width: 100%; border-radius: 15px; border: 4px solid var(--coklat-gelap); margin-bottom: 15px;">
-            <h2 id="detail-title" style="color: var(--coklat-gelap); margin-bottom: 5px;"></h2>
-            <div id="detail-price" style="font-weight: 800; color: var(--merah-aksen); font-size: 18px; margin-bottom: 20px;"></div>
-            <button class="btn-submit" onclick="tambahKeKeranjang()"><i class="fa-solid fa-plus"></i> <span data-lang="btn_add">Tambah Pesanan</span></button>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="alert-modal">
-        <div class="modal-center-content">
-            <div style="font-size: 60px; margin-bottom: 10px;">🍞✨</div>
-            <h2 style="color: var(--coklat-gelap); margin-bottom: 10px;" data-lang="alert_title">Yeay!</h2>
-            <p style="font-weight: 700; color: var(--coklat-lumer); font-size: 16px; margin-bottom: 20px;" data-lang="alert_desc">Pesanan Anda sedang diproses, mohon tunggu ya!</p>
-            <button class="btn-submit" onclick="document.getElementById('alert-modal').style.display='none'">Oke, Siap!</button>
-        </div>
-    </div>
-
-    <div class="modal-overlay modal-bottom" id="checkout-modal" onclick="tutupModal(event, 'checkout-modal')">
-        <div class="modal-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 style="color: var(--coklat-gelap);" data-lang="modal_title">Detail Pesanan</h2>
-                <i class="fa-solid fa-xmark" style="font-size: 24px; cursor: pointer; color: var(--coklat-gelap);" onclick="closeModal()"></i>
-            </div>
-            
-            <div class="input-group">
-                <label data-lang="form_name">Nama Lengkap</label>
-                <input type="text" id="nama" placeholder="Masukkan nama Anda">
-            </div>
-            <div class="input-group">
-                <label data-lang="form_phone">Nomor WhatsApp</label>
-                <input type="tel" id="wa" placeholder="Contoh: +201xxxxxxxxx">
-            </div>
-            
-            <div class="input-group">
-                <label data-lang="form_payment">Metode Pembayaran</label>
-                <select id="payment">
-                    <option value="cash" data-lang="pay_cash">Cash / Tunai</option>
-                    <option value="transfer" data-lang="pay_transfer">Transfer (Instapay / Vodafone Cash)</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label data-lang="form_address">Lokasi / Asrama (Takeaway/Delivery)</label>
-                <div class="flex-row">
-                    <button class="btn-icon" onclick="lacakLokasi()" title="Lacak Lokasi"><i class="fa-solid fa-location-crosshairs"></i></button>
-                    <input type="text" id="alamat" placeholder="Tulis manual atau tekan tombol lacak...">
-                </div>
-            </div>
-
-            <button class="btn-submit" onclick="prosesPesanan()"><i class="fa-solid fa-paper-plane"></i> <span data-lang="btn_order">Kirim Pesanan</span></button>
-        </div>
-    </div>
-
-    <div class="app-container">
-        <header>
-            <div class="logo-area">
-                <img src="logo-roti.png" alt="Logo Kota Raja">
-            </div>
-            <div>
-                <button class="header-btn" onclick="gantiBahasa()"><i class="fa-solid fa-earth-americas"></i> <span id="lang-indicator">ID</span></button>
-                <button class="header-btn" style="margin-left: 10px;" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
-            </div>
-        </header>
-
-        <div class="search-area">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="search-input" placeholder="Cari varian roti gembong..." data-lang-placeholder="search">
-            </div>
-        </div>
-
-        <div class="melted-drip"></div>
-
-        <div class="main-content">
-            <div class="catalog-grid">
-                
-                <div class="menu-card" onclick="bukaDetail('Gembong Coklat Lumer', 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80', 'LE 35 / Rp 11.000', 'roti_1')">
-                    <div class="menu-img-wrapper"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80"></div>
-                    <div class="menu-info">
-                        <div class="judul-roti" data-lang="roti_1">Gembong Coklat Lumer</div>
-                        <div class="harga-roti">LE 35</div>
-                    </div>
-                </div>
-
-                <div class="menu-card" onclick="bukaDetail('Gembong Keju Gondrong', 'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?w=500&q=80', 'LE 40 / Rp 13.000', 'roti_2')">
-                    <div class="menu-img-wrapper"><img src="https://images.unsplash.com/photo-1585478259715-876acc5be8eb?w=500&q=80"></div>
-                    <div class="menu-info">
-                        <div class="judul-roti" data-lang="roti_2">Gembong Keju Gondrong</div>
-                        <div class="harga-roti">LE 40</div>
-                    </div>
-                </div>
-
-                <div class="menu-card" onclick="bukaDetail('Gembong Original', 'https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=500&q=80', 'LE 25 / Rp 8.000', 'roti_3')">
-                    <div class="menu-img-wrapper"><img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=500&q=80"></div>
-                    <div class="menu-info">
-                        <div class="judul-roti" data-lang="roti_3">Gembong Original</div>
-                        <div class="harga-roti">LE 25</div>
-                    </div>
-                </div>
-
-                <div class="menu-card" onclick="bukaDetail('Gembong Srikaya', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80', 'LE 35 / Rp 11.000', 'roti_4')">
-                    <div class="menu-img-wrapper"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80"></div>
-                    <div class="menu-info">
-                        <div class="judul-roti" data-lang="roti_4">Gembong Srikaya</div>
-                        <div class="harga-roti">LE 35</div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="floating-cart" onclick="openModal()">
-            <div><i class="fa-solid fa-basket-shopping"></i> <span id="cart-count">0</span> <span id="cart-item-text" data-lang="cart_item">Item</span></div>
-            <div><span data-lang="checkout">Checkout</span> <i class="fa-solid fa-arrow-right"></i></div>
-        </div>
-
-    </div>
-
-    <script>
-        // 1. KAMUS BAHASA
-        const kamus = {
-            ID: {
-                search: "Cari varian roti gembong...", checkout: "Lanjut", menu_title: "Menu Utama",
-                menu_cs: "Hubungi Customer Service", menu_about: "Tentang Kota Raja",
-                modal_title: "Detail Pengiriman", form_name: "Nama Lengkap", form_phone: "Nomor WhatsApp",
-                form_payment: "Metode Pembayaran", pay_cash: "Cash / Tunai", pay_transfer: "Transfer (Instapay / Vodafone Cash)",
-                form_address: "Lokasi / Asrama (Takeaway/Delivery)", btn_order: "Kirim Pesanan", btn_add: "Tambah Pesanan",
-                roti_1: "Gembong Coklat Lumer", roti_2: "Gembong Keju Gondrong", roti_3: "Gembong Original", roti_4: "Gembong Srikaya",
-                alert_title: "Yeay!", alert_desc: "Pesanan Anda sedang diproses, mohon tunggu ya!", cart_item: "Item"
+  <!-- Tailwind customisation (colours & fonts) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            grass: '#3bb143',      // hijau blok rumput
+            diamond: '#3ab4f2',    // biru diaman
+            gold: '#ffcc00',       // kuning emas
+            earth: '#8b5a2b',      // coklat tanah
+            space: '#0d0d2b',      // latar belakang luar angkasa
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'cursive'],
+            body: ['Outfit', 'sans-serif'],
+          },
+          keyframes: {
+            levitate: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-15px)' },
             },
-            EN: {
-                search: "Search bread variants...", checkout: "Proceed", menu_title: "Main Menu",
-                menu_cs: "Contact Customer Service", menu_about: "About Kota Raja",
-                modal_title: "Delivery Details", form_name: "Full Name", form_phone: "WhatsApp Number",
-                form_payment: "Payment Method", pay_cash: "Cash", pay_transfer: "Transfer (Instapay / Vodafone Cash)",
-                form_address: "Location / Dorm (Takeaway/Delivery)", btn_order: "Send Order", btn_add: "Add to Cart",
-                roti_1: "Melted Chocolate Bread", roti_2: "Shredded Cheese Bread", roti_3: "Original Bread", roti_4: "Srikaya Spread Bread",
-                alert_title: "Yay!", alert_desc: "Your order is being processed, please wait!", cart_item: "Item(s)"
-            }
-        };
+            float: {
+              '0%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(10px)' },
+              '100%': { transform: 'translateY(0)' },
+            },
+            achievement: {
+              '0%': { transform: 'translateX(-120%)', opacity: 0 },
+              '40%': { transform: 'translateX(5%)', opacity: 1 },
+              '100%': { transform: 'translateX(0)', opacity: 1 },
+            },
+          },
+          animation: {
+            levitate: 'levitate 3s ease-in-out infinite',
+            float: 'float 8s linear infinite',
+            achievement: 'achievement 1s ease-out forwards',
+          },
+        },
+      },
+    };
+  </script>
 
-        let currentLang = 'ID';
-        let totalItems = 0;
+  <style>
+    /* Minecraft‑style thick border */
+    .block-border {
+      @apply border-4 border-solid;
+    }
 
-        function gantiBahasa() {
-            currentLang = currentLang === 'ID' ? 'EN' : 'ID';
-            document.getElementById('lang-indicator').innerText = currentLang;
-            
-            document.querySelectorAll('[data-lang]').forEach(el => {
-                const key = el.getAttribute('data-lang');
-                el.innerText = kamus[currentLang][key];
-            });
+    /* Glassmorphism container */
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
 
-            document.getElementById('search-input').placeholder = kamus[currentLang].search;
-            document.getElementById('nama').placeholder = currentLang === 'ID' ? "Masukkan nama Anda" : "Enter your name";
-            document.getElementById('wa').placeholder = currentLang === 'ID' ? "Contoh: +201xxxxxxxxx" : "Example: +201xxxxxxxxx";
-            document.getElementById('alamat').placeholder = currentLang === 'ID' ? "Tulis manual atau tekan tombol lacak..." : "Write manually or use GPS...";
-        }
+    /* Particle clouds (simple CSS) */
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.15);
+      border-radius: 4px;
+      animation: float 20s linear infinite;
+      opacity: .8;
+    }
+    .cloud:nth-child(1) { width: 120px; height: 120px; top: 10%; left: 20%; animation-delay: 0s; }
+    .cloud:nth-child(2) { width: 80px; height: 80px; top: 45%; left: 70%; animation-delay: 4s; }
+    .cloud:nth-child(3) { width: 140px; height: 140px; top: 70%; left: 30%; animation-delay: 8s; }
+  </style>
+</head>
 
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('active'); }
+<body class="font-body min-h-screen flex items-center justify-center bg-space text-white overflow-hidden">
 
-        // BUKA POPUP DETAIL ROTI
-        function bukaDetail(judul, img, harga, keyLang) {
-            document.getElementById('detail-title').innerText = kamus[currentLang][keyLang];
-            document.getElementById('detail-title').setAttribute('data-lang', keyLang);
-            document.getElementById('detail-img').src = img;
-            document.getElementById('detail-price').innerText = harga;
-            document.getElementById('detail-modal').style.display = 'flex';
-        }
+  <!-- Background clouds (Minecraft‑style floating blocks) -->
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
 
-        function tambahKeKeranjang() {
-            totalItems++;
-            document.getElementById('cart-count').innerText = totalItems;
-            document.getElementById('detail-modal').style.display = 'none';
-        }
+  <!-- Form container -->
+  <section class="relative w-full max-w-md p-6 mx-4 glass block-border border-grass rounded-xl animate-levitate">
+    <h1 class="text-3xl text-gold font-pixel text-center mb-6 animate-levitate">
+      Registrasi Peserta ATTEA
+    </h1>
 
-        function openModal() { document.getElementById('checkout-modal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('checkout-modal').style.display = 'none'; }
-        
-        function tutupModal(event, modalId) {
-            if (event.target.id === modalId) { document.getElementById(modalId).style.display = 'none'; }
-        }
+    <form id="regForm" class="flex flex-col gap-4">
+      <!-- Nama Lengkap -->
+      <div class="flex flex-col">
+        <label class="text-sm mb-1" for="nama">Nama Lengkap Peserta</label>
+        <input class="block w-full p-2 rounded-md text-black bg-white border-2 border-grass focus:outline-none focus:border-diamond"
+               type="text" id="nama" name="nama" required>
+      </div>
 
-        // FITUR GPS (SHARELOCK)
-        function lacakLokasi() {
-            const alamatInput = document.getElementById('alamat');
-            alamatInput.value = currentLang === 'ID' ? "Melacak lokasi..." : "Tracking location...";
-            
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    (position) => {
-                        alamatInput.value = `📍 https://maps.google.com/?q=${position.coords.latitude},${position.coords.longitude}`;
-                    },
-                    () => {
-                        alamatInput.value = "";
-                        alert(currentLang === 'ID' ? "Gagal melacak GPS. Silakan tulis manual." : "Failed to track GPS. Please write manually.");
-                    }
-                );
-            } else {
-                alert("Browser tidak mendukung GPS.");
-            }
-        }
+      <!-- Tanggal Lahir -->
+      <div class="flex flex-col">
+        <label class="text-sm mb-1" for="ttl">Tanggal Lahir</label>
+        <input class="block w-full p-2 rounded-md text-black bg-white border-2 border-grass focus:outline-none focus:border-diamond"
+               type="date" id="ttl" name="ttl" required>
+      </div>
 
-        // SUARA NOTIFIKASI IMUT (Web Audio API)
-        function playCuteSound() {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                // Nada naik ala notifikasi "Ting-Tong!"
-                osc.frequency.setValueAtTime(600, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.1);
-                gain.gain.setValueAtTime(0.1, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.5);
-            } catch(e) { console.log("Audio ga disupport", e); }
-        }
+      <!-- Nomor HP / WA -->
+      <div class="flex flex-col">
+        <label class="text-sm mb-1" for="wa">Nomor HP / WhatsApp Aktif</label>
+        <input class="block w-full p-2 rounded-md text-black bg-white border-2 border-grass focus:outline-none focus:border-diamond"
+               type="tel" id="wa" name="wa" placeholder="+20..." required>
+      </div>
 
-        // PROSES PESANAN & MUNCULIN ALERT CUSTOM
-        function prosesPesanan() {
-            const nama = document.getElementById('nama').value;
-            const wa = document.getElementById('wa').value;
+      <!-- Distrik -->
+      <div class="flex flex-col">
+        <label class="text-sm mb-1" for="distrik">Tempat Tinggal / Distrik</label>
+        <select class="block w-full p-2 rounded-md text-black bg-white border-2 border-grass focus:outline-none focus:border-diamond"
+                id="distrik" name="distrik" required>
+          <option value="">-- Pilih Distrik --</option>
+          <option>Sabi</option>
+          <option>Asyir</option>
+          <option>Darrasah</option>
+          <option>Tabbah</option>
+          <option>Zahro</option>
+          <option>Tamin</option>
+          <option>Yang lain..</option>
+        </select>
+      </div>
 
-            if (nama === "" || wa === "") {
-                alert(currentLang === 'ID' ? "Mohon lengkapi Nama dan Nomor WhatsApp Anda." : "Please complete your Name and WhatsApp number.");
-                return;
-            }
+      <!-- Tingkat -->
+      <div class="flex flex-col">
+        <label class="text-sm mb-1" for="tingkat">Tingkat</label>
+        <select class="block w-full p-2 rounded-md text-black bg-white border-2 border-grass focus:outline-none focus:border-diamond"
+                id="tingkat" name="tingkat" required>
+          <option value="">-- Pilih Tingkat --</option>
+          <option>Dirosah Khossoh</option>
+          <option>Idadi 1</option>
+          <option>Idadi 2</option>
+          <option>Idadi 3</option>
+        </select>
+      </div>
 
-            // Tutup Checkout, Buka Alert Lucu, Bunyikan Suara!
-            closeModal();
-            document.getElementById('alert-modal').style.display = 'flex';
-            playCuteSound();
-            
-            // Kosongin form lagi
-            document.getElementById('nama').value = "";
-            document.getElementById('wa').value = "";
-            document.getElementById('alamat').value = "";
-            totalItems = 0;
-            document.getElementById('cart-count').innerText = "0";
-        }
-    </script>
+      <!-- Nama Mediator (optional) -->
+      <div class="flex flex-col">
+        <label class="text-sm mb-1" for="mediator">Nama Mediator (Opsional)</label>
+        <input class="block w-full p-2 rounded-md text-black bg-white border-2 border-grass focus:outline-none focus:border-diamond"
+               type="text" id="mediator" name="mediator" placeholder="Siapa yang merekomendasikanmu? (Opsional)">
+      </div>
 
+      <!-- Submit button -->
+      <button id="submitBtn"
+              type="submit"
+              class="mt-4 py-3 px-6 bg-grass text-black font-pixel rounded-md border-4 border-gold hover:bg-green-400 active:translate-y-1 transition-all duration-150">
+        Daftar
+      </button>
+    </form>
+  </section>
+
+  <!-- Achievement notification (hidden initially) -->
+  <div id="achievement"
+       class="fixed bottom-6 left-6 hidden flex items-center gap-3 bg-black/80 border-4 border-gold p-4 rounded-md animate-levitate">
+    <svg class="w-8 h-8 text-gold" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/>
+    </svg>
+    <span class="font-pixel text-gold text-lg">Achievement Get! Pendaftaran Berhasil</span>
+  </div>
+
+  <script>
+    // ==== Pengaturan ----
+    const scriptURL = ""; // ← Tempel link Google Apps Script Anda di sini
+    const whatsappLink = "LINK_GRUP_WA_DISINI"; // ← Ganti dengan tautan grup WA
+
+    const form = document.getElementById('regForm');
+    const btn = document.getElementById('submitBtn');
+    const achievement = document.getElementById('achievement');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // UI loading state
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = 'CRAFTING...';
+
+      // Kumpulkan data
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+
+      try {
+        // POST ke Google Apps Script (placeholder)
+        const response = await fetch(scriptURL, {
+          method: 'POST',
+          mode: 'no-cors', // supaya tidak error CORS saat URL masih kosong
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        // Tampilkan notifikasi Achievement
+        achievement.classList.remove('hidden');
+        achievement.style.animation = 'achievement 0.8s ease-out forwards';
+
+        // Tunggu 2 detik, lalu alihkan ke WA
+        setTimeout(() => {
+          window.location.href = whatsappLink;
+        }, 2000);
+      } catch (err) {
+        console.error('Error kirim data:', err);
+        alert('Terjadi kesalahan, coba lagi.');
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
+  </script>
 </body>
 </html>
