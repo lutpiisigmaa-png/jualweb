@@ -516,7 +516,7 @@ async function persistDiff(before, after) {
       if (error) throw new Error(`Gagal menghapus data ${spec.table}: ${error.message}`);
     }
   }
-  for (const name of WRITE_ORDER) {
+ for (const name of WRITE_ORDER) {
     const spec = TABLE_MAP[name], oldRows = before.tables[name] || [], oldMap = new Map(oldRows.map(row => [row.id,row]));
     for (const row of after.tables[name] || []) {
       const old = oldMap.get(row.id);
@@ -530,14 +530,19 @@ async function persistDiff(before, after) {
         result = await supabase.from(spec.table).insert(payload);
       } else if (name === 'studentDetails') {
         result = await supabase.from(spec.table).upsert(payload,{onConflict:CONFLICT_TARGETS[name] || spec.pk});
+      } else if (old) {
+        const updatePayload = { ...payload };
+        delete updatePayload[spec.pk];
+        result = await supabase.from(spec.table).update(updatePayload).eq(spec.pk,row.id);
+      } else if (CONFLICT_TARGETS[name] && !['enrollments','enrollmentSubjects','payments'].includes(name)) {
+        result = await supabase.from(spec.table).upsert(payload,{onConflict:CONFLICT_TARGETS[name]});
       } else {
-        result = await supabase.from(spec.table).upsert(payload,{onConflict:CONFLICT_TARGETS[name] || spec.pk});
+        result = await supabase.from(spec.table).insert(payload);
       }
       if (result.error) throw new Error(`Gagal menyimpan ${spec.table}: ${result.error.message}`);
     }
   }
-}
-
+  
 export function mutateDatabase(mutator, expectedRevision) {
   if (!databaseCache) throw new Error('Database belum dimuat.');
   if (writeFailure) throw new Error('Penyimpanan sebelumnya gagal. Muat ulang halaman sebelum mengubah data lagi.');
