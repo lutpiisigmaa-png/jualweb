@@ -5,7 +5,7 @@ import {
   initializeDatabase, initializeAuthPage, getDatabase, mutateDatabase, upsertRow, reserveNia,
   currentUser, getPendingProfile, requireRole, login, registerStudent as registerStudentAuth,
   clearSession, getActiveEnrollments, flushDatabaseWrites, refreshDatabase,
-  callStaffAccountFunction, createXenditPayment, isFinanceSchemaReady,
+  callStaffAccountFunction, createXenditPayment, isFinanceSchemaReady, deleteTeacherPermanent,
   canTeach, canAccessMaterial, requiredWeekdays, uploadMarkazFile,
   deleteLargeVideoFile, acquireVideoSource, uploadPublicMedia, deletePublicMedia, pingEdgeFunction, createBackup
 } from './config.js';
@@ -1189,8 +1189,9 @@ function openEnrollment() {
   const view = openDialog('Daftar Program Belajar', formStart('enrollment', db) +
     select('programId', 'Program yang sedang dibuka', options(programs)) + '<div data-package-fields></div>' +
     '<div class="notice-banner orange"><p>Pengajuan akan berstatus menunggu verifikasi pembayaran. Materi terbuka setelah admin menyetujuinya.</p></div>' + formEnd('Kirim pengajuan'), true);
-  const form = bindForm(view, (data, form, revision) => {
+const form = bindForm(view, async (data, form, revision) => {
     submitEnrollment({...data, subjectIds: new FormData(form).getAll('subjectIds')}, revision);
+    await flushDatabaseWrites();
     view.close(); renderDashboard(); showToast('Pengajuan tersimpan. Menunggu verifikasi pembayaran admin.', 'success');
   });
   const renderSubjects = () => {
