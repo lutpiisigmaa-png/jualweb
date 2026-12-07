@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies & build
+node_modules/
+dist/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Large local media (hosted in Supabase Storage media-publik)
+*.mp4
+*.mov

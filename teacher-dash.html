@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1677c8">
+  <meta name="description" content="Dashboard Guru & Asatidzah Markaz At-Ta'allum — Kelola absensi kelas, unggah materi video/modul/kuis per madah, dan tulis evaluasi mutaba'ah santri.">
+  <title>Dashboard Guru / Asatidzah — Markaz At-Ta'allum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dash-shell" data-page="teacher">
+  <div id="app">
+    <main class="container section">
+      <article class="panel">
+        <h1>Dashboard Guru / Asatidzah</h1>
+        <p class="muted">Memuat jadwal mengajar, daftar absensi santri, dan manajemen materi madah…</p>
+      </article>
+    </main>
+  </div>
+  <noscript>
+    <div class="container section">
+      <p class="form-error show">Aktifkan JavaScript untuk membuka Dashboard Guru / Asatidzah.</p>
+    </div>
+  </noscript>
+  <script>
+(function () {
+  if (location.protocol !== 'file:') return;
+  const app = document.getElementById('app');
+  if (!app) return;
+  app.innerHTML = `
+    <main class="container section">
+      <article class="panel">
+        <h1>Markaz perlu dijalankan melalui server lokal</h1>
+        <p class="muted">Jangan membuka file HTML langsung dari File Explorer. Mode file:// memblokir pemuatan JavaScript ES Modules dan koneksi aplikasi.</p>
+        <ol>
+          <li>Ekstrak seluruh isi ZIP ke satu folder.</li>
+          <li>Jalankan file <strong>Mulai-Markaz.bat</strong>.</li>
+          <li>Buka <strong>http://127.0.0.1:8088</strong> di browser.</li>
+        </ol>
+      </article>
+    </main>`;
+})();
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "markaz-at-taallum-supabase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check supabase-client.js && node --check config.js && node --check app.js && node --check motion.js"
+  }
+}
