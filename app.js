@@ -1,3 +1,4 @@
+
 import {
   STORAGE_KEYS, MARKAZ_INFO, ROLES, DAYS, HOLIDAYS, DOMICILES, EXAM_TYPES, TABLE_NAMES,
   STATUS_LABELS, BRAND_LOGO_SVG, icon, now, createId, escapeHtml, safeUrl,
@@ -784,7 +785,6 @@ function schedulesSection(user, db) {
     .filter(s => s.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
 
-  // Jika tidak ada jadwal >= hari ini, tampilkan 24 sesi terbaru yang sudah disinkronkan
   const shownSessions = (upcomingOnly.length
     ? upcomingOnly
     : matchedSessions.sort((a, b) => b.date.localeCompare(a.date) || a.startTime.localeCompare(b.startTime))
@@ -1189,7 +1189,7 @@ function openEnrollment() {
   const view = openDialog('Daftar Program Belajar', formStart('enrollment', db) +
     select('programId', 'Program yang sedang dibuka', options(programs)) + '<div data-package-fields></div>' +
     '<div class="notice-banner orange"><p>Pengajuan akan berstatus menunggu verifikasi pembayaran. Materi terbuka setelah admin menyetujuinya.</p></div>' + formEnd('Kirim pengajuan'), true);
-const form = bindForm(view, async (data, form, revision) => {
+  const form = bindForm(view, async (data, form, revision) => {
     submitEnrollment({...data, subjectIds: new FormData(form).getAll('subjectIds')}, revision);
     await flushDatabaseWrites();
     view.close(); renderDashboard(); showToast('Pengajuan tersimpan. Menunggu verifikasi pembayaran admin.', 'success');
@@ -1561,11 +1561,12 @@ function openPayInvoiceForm(invoiceId) {
     textarea('note', 'Catatan (opsional)', '', 'maxlength="1000" placeholder="Nama pengirim atau metode transfer"') +
     '<p class="file-note">Pembayaran akan berstatus menunggu verifikasi admin. Pembayaran otomatis KRIS/QRIS akan aktif setelah kredensial merchant dikonfigurasi.</p>' +
     formEnd('Kirim Konfirmasi'));
- bindForm(view, async (data, form, revision) => {
+  bindForm(view, async (data, form, revision) => {
     submitManualPayment(invoiceId, data, revision);
     await flushDatabaseWrites();
     view.close(); renderDashboard(); showToast('Konfirmasi pembayaran dikirim ke admin.', 'success');
   });
+}
 export async function saveSiteMedia(input, file = null, revision) {
   requireRole('admin', 'executive');
   const db = getDatabase();
@@ -2304,3 +2305,4 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrap, {once: true});
   else bootstrap();
 }
+Debugging syntax error location
