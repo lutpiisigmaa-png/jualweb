@@ -833,3 +833,10 @@ export async function createBackup(includeMedia = false) {
   await flushDatabaseWrites();
   return {application:'markaz-at-taallum-lms',version:SCHEMA_VERSION,exportedAt:now(),database:clone(getDatabase()),media:[],mediaStoredInSupabase:true};
 }
+  export async function deleteTeacherPermanent(teacherId) {
+  requireRole('executive', 'admin');
+  await flushDatabaseWrites();
+  const { data, error } = await supabase.rpc('markaz_hapus_guru', { p_id_guru: teacherId });
+  if (error) throw new Error(`Gagal menghapus guru: ${error.message}`);
+  return data;
+}
