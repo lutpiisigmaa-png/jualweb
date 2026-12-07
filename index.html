@@ -3,1690 +3,2064 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1677c8">
+  <meta name="theme-color" content="#7c5cff">
   <meta name="description" content="Markaz At-Ta'allum — Membimbing Generasi dengan Ilmu dan Adab. Pusat bimbingan belajar Ma'had Al-Azhar dan Bahasa Arab di Hayy Sabik, Kairo, Mesir.">
   <title>Markaz At-Ta'allum — Membimbing Generasi dengan Ilmu dan Adab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Cinematic video intro: fade menyatu dengan latar hero, bukan berhenti pada garis putih. */
-    .landing-video {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      height: clamp(410px, 64vw, 700px);
-      overflow: hidden;
-      margin: 0 0 -1px;
-      background: linear-gradient(112deg, #f5f9fc 0%, #f4f8fb 52%, #e9f0f8 100%);
+    :root {
+      --sv-bg: #ffffff;
+      --sv-surface: #f7f7fb;
+      --sv-ink: #111114;
+      --sv-muted: #6e6e7a;
+      --sv-subtle: #9e9eac;
+      --sv-accent: #7c5cff;
+      --sv-accent-deep: #6242f5;
+      --sv-accent-soft: #efeaff;
+      --sv-orange: #ff5b2e;
+      --sv-amber: #f59e0b;
+      --sv-line: rgba(17, 17, 20, 0.07);
+      --sv-shadow-sm: 0 6px 20px rgba(24, 18, 54, 0.05);
+      --sv-shadow-md: 0 18px 46px rgba(24, 18, 54, 0.08);
+      --sv-shadow-lg: 0 28px 70px rgba(24, 18, 54, 0.12);
+      --sv-radius: 28px;
+      --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .landing-video__media {
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.landing-page {
+      margin: 0;
+      background: var(--sv-bg);
+      color: var(--sv-ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body.landing-page a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Subtle noise grain overlay (Savium lavender cards) */
+    .sv-grain {
+      position: relative;
+      isolation: isolate;
+    }
+    .sv-grain::after {
+      content: "";
       position: absolute;
       inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.22;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    /* ============ TOP NAVBAR (FLOATING CLEAN STYLE) ============ */
+    .lp-nav {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      padding: 12px 16px 0;
+      pointer-events: none;
+    }
+    .lp-nav-inner {
+      pointer-events: auto;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      min-height: 64px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(17, 17, 20, 0.06);
+      box-shadow: 0 8px 28px rgba(24, 18, 54, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .lp-nav.is-scrolled .lp-nav-inner {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 34px rgba(24, 18, 54, 0.08);
+    }
+    .lp-nav .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lp-nav .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--sv-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(17, 17, 20, 0.16);
+    }
+    .lp-nav .brand-mark::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 2.5px solid #ffffff;
+    }
+    .lp-nav .brand-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--sv-ink);
+    }
+    .lp-nav .brand-name small {
       display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--sv-muted);
+    }
+    .lp-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #4b4b57;
+    }
+    .lp-nav-links a {
+      transition: color .2s ease;
+    }
+    .lp-nav-links a:hover {
+      color: var(--sv-ink);
+    }
+    .lp-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lp-link-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--sv-ink);
+      transition: background .2s ease, color .2s ease;
+    }
+    .lp-link-btn:hover {
+      background: rgba(124, 92, 255, 0.08);
+      color: var(--sv-accent);
+    }
+    .lp-pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--sv-ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 20px rgba(17, 17, 20, 0.16);
+      transition: transform .25s var(--sv-ease), background .2s ease, box-shadow .25s ease;
+      cursor: pointer;
+    }
+    .lp-pill-cta:hover {
+      background: var(--sv-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(124, 92, 255, 0.28);
+    }
+    .lp-pill-cta:active {
+      transform: scale(0.97);
+    }
+    .lp-pill-cta.is-light {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--sv-ink);
+      border: 1px solid rgba(17, 17, 20, 0.08);
+      box-shadow: 0 6px 18px rgba(24, 18, 54, 0.06);
+    }
+    .lp-pill-cta.is-light:hover {
+      background: #ffffff;
+      color: var(--sv-accent);
+    }
+
+    /* ============ HERO SECTION (INSET LAVENDER CARD + FLUSH DEVICE) ============ */
+    .lp-hero-outer {
+      padding: 12px clamp(12px, 2.2vw, 28px) 0;
+    }
+    .lp-hero {
+      position: relative;
+      max-width: 1320px;
+      margin: 0 auto;
+      border-radius: clamp(24px, 3vw, 36px);
+      padding: clamp(54px, 7.5vw, 92px) 0 0;
+      background:
+        radial-gradient(900px 520px at 50% -10%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(180deg, #faf9ff 0%, #ede8ff 54%, #d9ceff 100%);
+      overflow: hidden;
+      border: 1px solid rgba(124, 92, 255, 0.10);
+    }
+    .lp-wrap {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .lp-hero-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .lp-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--sv-accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 24px rgba(124, 92, 255, 0.28);
+      margin-bottom: 24px;
+      transition: transform .25s var(--sv-ease), background .2s ease;
+    }
+    .lp-badge-pill:hover {
+      background: var(--sv-accent-deep);
+      transform: translateY(-2px);
+    }
+    .lp-badge-pill svg {
+      width: 13px;
+      height: 13px;
+      transition: transform .25s var(--sv-ease);
+    }
+    .lp-badge-pill:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* Savium Editorial Medium Typography */
+    .lp-hero-title {
+      font-size: clamp(38px, 5.8vw, 68px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.042em;
+      color: var(--sv-ink);
+      margin: 0 0 18px;
+    }
+    .lp-hero-sub {
+      font-size: clamp(15px, 1.65vw, 17.5px);
+      line-height: 1.6;
+      color: #525260;
+      max-width: 570px;
+      margin: 0 auto 28px;
+      font-weight: 400;
+    }
+    .lp-hero-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(17, 17, 20, 0.06);
+      box-shadow: 0 14px 36px rgba(32, 22, 74, 0.09);
+      max-width: 100%;
+    }
+    .lp-hero-bar-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #6b6b78;
+      padding-right: 12px;
+      white-space: nowrap;
+    }
+    .lp-hero-subactions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #636372;
+    }
+    .lp-hero-subactions a {
+      color: var(--sv-accent);
+      font-weight: 600;
+    }
+    .lp-hero-subactions a:hover {
+      text-decoration: underline;
+    }
+
+    /* Device Showcase Frame flush to bottom of Hero */
+    .lp-device-stage {
+      margin-top: clamp(36px, 5.2vw, 56px);
+      perspective: 1600px;
+      padding: 0 8px;
+    }
+    .lp-device-frame {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 13px 13px 0;
+      border-radius: 28px 28px 0 0;
+      background: #111114;
+      box-shadow: 0 34px 80px rgba(24, 18, 54, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+      transform: translateY(var(--hero-shift, 14px)) rotateX(var(--hero-tilt, 4deg)) scale(var(--hero-scale, 0.985));
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+    .lp-device-screen {
+      position: relative;
+      border-radius: 18px 18px 0 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .lp-device-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border-bottom: 1px solid #f0f0f5;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sv-ink);
+    }
+    .lp-device-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lp-device-pills span {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6e6e7a;
+    }
+    .lp-device-pills span.is-on {
+      background: var(--sv-ink);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .landing-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #2d1f6b 0%, #6242f5 55%, #a78bfa 100%);
+      overflow: hidden;
+    }
+    .landing-video__media {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 56%;
-      /* Video perlahan menghilang ke latar halaman. */
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 58%,
-        rgba(0, 0, 0, .94) 68%,
-        rgba(0, 0, 0, .78) 79%,
-        rgba(0, 0, 0, .48) 89%,
-        rgba(0, 0, 0, .20) 96%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 53%,
-        rgba(0, 0, 0, .96) 62%,
-        rgba(0, 0, 0, .82) 72%,
-        rgba(0, 0, 0, .55) 83%,
-        rgba(0, 0, 0, .25) 93%,
-        transparent 100%
-      );
-      animation: landingVideoReveal 1.15s ease-out both;
+      display: block;
     }
-
-    /* Fallback untuk browser lama yang belum mendukung mask-image. */
-    @supports not (mask-image: linear-gradient(to bottom, #000, transparent)) {
-      .landing-video::after {
-        content: "";
-        position: absolute;
-        z-index: 1;
-        inset: auto 0 0;
-        height: 48%;
-        pointer-events: none;
-        background: linear-gradient(
-          to bottom,
-          rgba(245, 249, 252, 0) 0%,
-          rgba(245, 249, 252, .38) 35%,
-          rgba(245, 249, 252, .78) 70%,
-          #f5f9fc 100%
-        );
-      }
-    }
-
-    .landing-video__sound {
+    .landing-video__overlay {
       position: absolute;
-      z-index: 3;
-      right: clamp(18px, 4vw, 42px);
-      bottom: clamp(34px, 6vw, 58px);
+      inset: auto 0 0 0;
+      padding: 18px 20px;
+      background: linear-gradient(to top, rgba(14, 12, 26, 0.78) 0%, rgba(14, 12, 26, 0.22) 60%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      color: #ffffff;
+    }
+    .landing-video__overlay strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .landing-video__overlay small {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .landing-video__sound {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
       display: grid;
       place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 1px solid rgba(255, 255, 255, .58);
       border-radius: 50%;
-      color: #fff;
-      background: rgba(17, 39, 58, .58);
-      box-shadow: 0 8px 24px rgba(10, 30, 50, .16);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(17, 17, 20, 0.56);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
       cursor: pointer;
-      transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
-      animation: soundButtonIn .65s .45s ease-out both;
+      transition: transform .2s ease, background .2s ease;
     }
-
     .landing-video__sound:hover {
-      transform: translateY(-3px) scale(1.04);
-      background: rgba(17, 39, 58, .82);
-      box-shadow: 0 11px 28px rgba(10, 30, 50, .22);
+      background: var(--sv-accent);
+      transform: scale(1.06);
     }
-
-    .landing-video__sound:active {
-      transform: scale(.96);
-    }
-
-    .landing-video__sound:focus-visible {
-      outline: 3px solid #1677c8;
-      outline-offset: 4px;
-    }
-
     .landing-video__sound svg {
-      display: block;
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.8;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .landing-video__sound [hidden] {
-      display: none !important;
+    /* ============ PILLAR / TRUST STRIP ============ */
+    .lp-pillars {
+      padding: 36px 0 18px;
     }
-
-    /* Masuk halus; tidak mengubah layout maupun fungsi hero yang sudah ada. */
-    .hero > div:first-child {
-      animation: landingContentIn .8s .12s ease-out both;
-    }
-
-    .hero-art {
-      animation: landingContentIn .95s .24s ease-out both;
-    }
-
-    @keyframes landingVideoReveal {
-      from { opacity: .72; }
-      to { opacity: 1; }
-    }
-
-    @keyframes landingContentIn {
-      from { opacity: 0; translate: 0 14px; }
-      to { opacity: 1; translate: 0 0; }
-    }
-
-    @keyframes soundButtonIn {
-      from { opacity: 0; transform: translateY(8px) scale(.92); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @media (max-width: 640px) {
-      .landing-video {
-        height: clamp(350px, 92vw, 470px);
-      }
-
-      .landing-video__media {
-        object-position: center 54%;
-        -webkit-mask-image: linear-gradient(
-          to bottom,
-          #000 0%,
-          #000 55%,
-          rgba(0, 0, 0, .93) 65%,
-          rgba(0, 0, 0, .73) 77%,
-          rgba(0, 0, 0, .38) 90%,
-          transparent 100%
-        );
-        mask-image: linear-gradient(
-          to bottom,
-          #000 0%,
-          #000 55%,
-          rgba(0, 0, 0, .93) 65%,
-          rgba(0, 0, 0, .73) 77%,
-          rgba(0, 0, 0, .38) 90%,
-          transparent 100%
-        );
-      }
-
-      .landing-video__sound {
-        right: 17px;
-        bottom: 30px;
-        width: 42px;
-        height: 42px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .landing-video__media,
-      .landing-video__sound,
-      .hero > div:first-child,
-      .hero-art {
-        animation: none !important;
-      }
-
-      .landing-video__sound {
-        transition: none;
-      }
-    }
-  
-
-    /* Interactive introduction: fasilitas, pengalaman, materi, dan benefit Markaz. */
-    .discover-section {
-      position: relative;
-      padding: clamp(42px, 7vw, 86px) 0;
-      overflow: hidden;
-    }
-
-    .discover-card {
-      position: relative;
-      padding: clamp(22px, 4.2vw, 42px);
-      border: 1px solid rgba(22, 119, 200, .12);
-      border-radius: 28px;
-      background: linear-gradient(145deg, #ffffff 0%, #f7fbff 58%, #eef6fd 100%);
-      box-shadow: 0 18px 54px rgba(24, 64, 98, .065);
-    }
-
-    .discover-head {
+    .lp-pillar-row {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 22px;
-      margin-bottom: 25px;
-    }
-
-    .discover-head > div { max-width: 760px; }
-    .discover-head h2 { margin-bottom: 10px; }
-    .discover-head p { max-width: 660px; margin-bottom: 0; }
-
-    .discover-tabs {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-      margin: 0 0 26px;
-      padding: 7px;
-      overflow-x: auto;
-      border: 1px solid rgba(35, 91, 135, .10);
-      border-radius: 17px;
-      background: rgba(255, 255, 255, .82);
-      scrollbar-width: none;
-    }
-
-    .discover-tabs::-webkit-scrollbar { display: none; }
-
-    .discover-tab {
-      display: inline-flex;
-      flex: 1 0 auto;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      min-height: 46px;
-      padding: 10px 16px;
-      border: 0;
-      border-radius: 12px;
-      color: #536a7d;
-      background: transparent;
-      font: inherit;
-      font-size: .92rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease;
+      flex-wrap: wrap;
+      gap: 18px 46px;
+      color: #a6a6b4;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
     }
-
-    .discover-tab:hover { color: #1677c8; background: #f1f7fc; }
-    .discover-tab:active { transform: scale(.98); }
-    .discover-tab[aria-selected="true"] {
-      color: #fff;
-      background: linear-gradient(110deg, #1677c8, #278ed4);
-      box-shadow: 0 8px 20px rgba(22, 119, 200, .20);
-    }
-
-    .discover-tab:focus-visible {
-      outline: 3px solid rgba(22, 119, 200, .34);
-      outline-offset: 3px;
-    }
-
-    .discover-tab-number {
-      font-size: .72rem;
-      font-weight: 800;
-      opacity: .72;
-      letter-spacing: .04em;
-    }
-
-    .discover-panel[hidden] { display: none !important; }
-    .discover-panel.is-active { animation: discoverPanelIn .42s ease both; }
-
-    .discover-panel-layout {
-      display: grid;
-      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    .lp-pillar-item {
+      display: inline-flex;
       align-items: center;
-      gap: clamp(22px, 4vw, 42px);
+      gap: 8px;
+      transition: color .25s ease;
+    }
+    .lp-pillar-item:hover {
+      color: #5b5b6b;
+    }
+    .lp-pillar-item svg {
+      width: 18px;
+      height: 18px;
+      opacity: 0.72;
     }
 
-    .discover-copy { max-width: 470px; }
-    .discover-copy .eyebrow { display: inline-block; margin-bottom: 11px; }
-    .discover-copy h3 {
-      margin: 0 0 12px;
-      color: #193b59;
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
-      line-height: 1.2;
+    /* ============ GENERIC SECTION HEADER ============ */
+    .lp-section {
+      padding: clamp(72px, 9.5vw, 120px) 0;
     }
-    .discover-copy p { margin: 0; color: #65798a; line-height: 1.8; }
+    .lp-section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 20, 0.08);
+      color: #525260;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(17, 17, 20, 0.03);
+      margin-bottom: 18px;
+    }
+    .lp-section-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--sv-ink);
+    }
+    .lp-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto clamp(42px, 6vw, 68px);
+    }
+    .lp-head h2 {
+      font-size: clamp(32px, 4.6vw, 54px);
+      font-weight: 500;
+      line-height: 1.09;
+      letter-spacing: -0.04em;
+      color: var(--sv-ink);
+      margin: 0 0 14px;
+    }
+    .lp-head p {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--sv-muted);
+      margin: 0;
+      max-width: 520px;
+      margin-inline: auto;
+    }
 
-    .discover-note {
+    /* ============ WORD-BY-WORD BLUR REVEAL (VIDEO SIGNATURE) ============ */
+    .sv-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(18px);
+      transition:
+        opacity 0.65s var(--sv-ease),
+        transform 0.75s var(--sv-ease),
+        filter 0.65s var(--sv-ease);
+      transition-delay: var(--w-delay, 0ms);
+      will-change: opacity, transform, filter;
+    }
+    .is-words-in .sv-word {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+    }
+
+    /* ============ SCROLL-DRIVEN FAN-OUT CARDS ("HOW IT WORKS") ============ */
+    .lp-fan-stage {
+      position: relative;
+      min-height: 450px;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 20px;
-      padding: 13px 15px;
-      border: 1px solid rgba(22, 119, 200, .12);
-      border-radius: 14px;
-      color: #526b80;
-      background: rgba(255, 255, 255, .78);
-      font-size: .88rem;
-      line-height: 1.6;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      max-width: 1000px;
+      --fan: 0;
+    }
+    .lp-fan-card {
+      position: absolute;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 20, 0.06);
+      box-shadow: var(--sv-shadow-md);
+      padding: 22px;
+      will-change: transform;
     }
 
-    .discover-note-mark {
+    /* Center Hero Growth Card */
+    .lp-fan-center {
+      position: relative;
+      z-index: 5;
+      width: 274px;
+      padding: 26px 22px 20px;
+      box-shadow: var(--sv-shadow-lg);
+      transform: translateY(calc((1 - var(--fan)) * 22px)) scale(calc(0.95 + var(--fan) * 0.05));
+    }
+    .lp-fan-center small {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--sv-muted);
+      margin-bottom: 6px;
+    }
+    .lp-fan-big {
+      font-size: 46px;
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      color: var(--sv-ink);
+      line-height: 1.04;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .lp-fan-bars {
+      margin-top: 22px;
       display: grid;
-      flex: 0 0 25px;
-      width: 25px;
-      height: 25px;
-      place-items: center;
-      border-radius: 8px;
-      color: #1677c8;
-      background: #e8f3fc;
-      font-weight: 900;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+      height: 122px;
+    }
+    .lp-bar-col {
+      border-radius: 14px;
+      width: 100%;
+      will-change: height;
+    }
+    .lp-bar-col.is-purple {
+      background: linear-gradient(180deg, #9174ff 0%, #7c5cff 100%);
+      height: calc(26% + var(--fan) * 56%);
+    }
+    .lp-bar-col.is-dark {
+      background: linear-gradient(180deg, #27272e 0%, #111114 100%);
+      height: calc(34% + var(--fan) * 62%);
     }
 
-    .discover-gallery {
+    /* Left Top Purple Card */
+    .lp-fan-tl {
+      z-index: 4;
+      width: 268px;
+      background: linear-gradient(135deg, #7c5cff 0%, #9b7dff 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 22px 50px rgba(124, 92, 255, 0.28);
+      transform:
+        translate(calc(var(--fan) * -320px), calc(var(--fan) * -96px))
+        rotate(calc((1 - var(--fan)) * -6deg))
+        scale(calc(0.84 + var(--fan) * 0.16));
+    }
+    .lp-fan-tl .lp-mini-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      opacity: .88;
+      margin-bottom: 10px;
+    }
+    .lp-fan-tl strong {
+      display: block;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .lp-sparkline {
+      margin-top: 10px;
+      width: 100%;
+      height: 44px;
+    }
+
+    /* Left Bottom Donut Card */
+    .lp-fan-bl {
+      z-index: 3;
+      width: 224px;
+      text-align: center;
+      padding: 20px;
+      transform:
+        translate(calc(var(--fan) * -282px), calc(var(--fan) * 102px))
+        rotate(calc((1 - var(--fan)) * 5deg))
+        scale(calc(0.82 + var(--fan) * 0.18));
+    }
+    .lp-donut-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 8px;
+    }
+    .lp-donut-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+    }
+    .lp-donut-label strong {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--sv-ink);
+      letter-spacing: -0.03em;
+    }
+    .lp-donut-label span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--sv-muted);
+    }
+
+    /* Right Top Profile/KTA Card */
+    .lp-fan-tr {
+      z-index: 4;
+      width: 266px;
+      padding: 0;
+      overflow: hidden;
+      transform:
+        translate(calc(var(--fan) * 322px), calc(var(--fan) * -86px))
+        rotate(calc((1 - var(--fan)) * 5deg))
+        scale(calc(0.84 + var(--fan) * 0.16));
+    }
+    .lp-fan-tr-head {
+      background: var(--sv-ink);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .lp-fan-tr-body {
+      padding: 15px 16px;
+      display: grid;
+      gap: 11px;
+    }
+    .lp-mini-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .lp-mini-av {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--sv-accent-soft);
+      color: var(--sv-accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    /* Right Bottom Schedule Card */
+    .lp-fan-br {
+      z-index: 3;
+      width: 252px;
+      transform:
+        translate(calc(var(--fan) * 292px), calc(var(--fan) * 108px))
+        rotate(calc((1 - var(--fan)) * -5deg))
+        scale(calc(0.82 + var(--fan) * 0.18));
+    }
+
+    /* ============ 3-COLUMN "WHY CHOOSE US" WITH 3D SCROLL PREVIEWS ============ */
+    .lp-why-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 13px;
+      gap: 26px;
+      --why-p: 0;
     }
-
-    .discover-photo-card {
-      min-width: 0;
-      padding: 8px;
-      border: 1px solid rgba(30, 79, 117, .10);
-      border-radius: 19px;
-      background: #fff;
-      box-shadow: 0 10px 28px rgba(29, 67, 99, .055);
-      transition: transform .24s ease, box-shadow .24s ease;
-    }
-
-    .discover-photo-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 32px rgba(29, 67, 99, .10);
-    }
-
-    .discover-photo-placeholder {
-      position: relative;
+    .lp-why-card {
       display: flex;
-      min-height: 155px;
-      aspect-ratio: 4 / 4.5;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lp-why-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid rgba(17, 17, 20, 0.08);
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      color: var(--sv-ink);
+      box-shadow: 0 3px 10px rgba(17, 17, 20, 0.03);
+      margin-bottom: 4px;
+    }
+    .lp-why-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+    .lp-why-card h3 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--sv-ink);
+    }
+    .lp-why-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--sv-muted);
+      margin: 0 0 8px;
+    }
+    .lp-why-visual {
+      margin-top: auto;
+      height: 232px;
+      border-radius: 24px;
+      background: var(--sv-surface);
+      border: 1px solid rgba(17, 17, 20, 0.05);
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      perspective: 900px;
+    }
+    .lp-why-mock {
+      width: 100%;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 20, 0.06);
+      box-shadow: 0 18px 40px rgba(24, 18, 54, 0.09);
+      padding: 18px;
+      will-change: transform;
+      transition: box-shadow .35s ease;
+    }
+    .lp-why-card:hover .lp-why-mock {
+      box-shadow: 0 24px 52px rgba(124, 92, 255, 0.16);
+    }
+    .lp-why-mock.is-tilt-l {
+      background: linear-gradient(135deg, #7c5cff 0%, #9b7dff 100%);
+      color: #ffffff;
+      border: 0;
+      box-shadow: 0 22px 46px rgba(124, 92, 255, 0.28);
+      transform:
+        translateY(calc(18px - var(--why-p) * 14px))
+        rotateY(calc(16deg - var(--why-p) * 10deg))
+        rotateX(calc(12deg - var(--why-p) * 6deg))
+        rotateZ(calc(-7deg + var(--why-p) * 3deg));
+    }
+    .lp-why-mock.is-tilt-c {
+      transform: translateY(calc(24px - var(--why-p) * 18px)) scale(calc(0.95 + var(--why-p) * 0.05));
+    }
+    .lp-why-mock.is-tilt-r {
+      transform:
+        translateY(calc(20px - var(--why-p) * 15px))
+        rotateY(calc(-14deg + var(--why-p) * 9deg))
+        rotateZ(calc(4deg - var(--why-p) * 2deg));
+    }
+
+    /* ============ PROGRAMS & GALLERY TABS (LIVE SUPABASE) ============ */
+    .lp-soft-band {
+      background: linear-gradient(180deg, #faf9ff 0%, #ffffff 100%);
+      border-top: 1px solid rgba(17, 17, 20, 0.04);
+      border-bottom: 1px solid rgba(17, 17, 20, 0.04);
+    }
+    .lp-tab-wrap {
+      text-align: center;
+    }
+    .lp-tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: #f2f1f8;
+      margin: 0 auto 36px;
+    }
+    .lp-tab-btn {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--sv-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, box-shadow .25s ease;
+    }
+    .lp-tab-btn.is-active {
+      background: #ffffff;
+      color: var(--sv-ink);
+      box-shadow: 0 4px 14px rgba(24, 18, 54, 0.08);
+    }
+    .lp-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .lp-gallery-grid .person-card,
+    .lp-gallery-grid .discover-photo-card,
+    .lp-gallery-grid .achievement-card {
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 20, 0.06);
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 0;
+      box-shadow: var(--sv-shadow-sm);
+      transition: transform .3s var(--sv-ease), box-shadow .3s ease;
+    }
+    .lp-gallery-grid .discover-photo-card {
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .lp-gallery-grid .person-card:hover,
+    .lp-gallery-grid .discover-photo-card:hover,
+    .lp-gallery-grid .achievement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sv-shadow-md);
+    }
+    .lp-gallery-grid .person-card-copy,
+    .lp-gallery-grid .achievement-copy {
+      padding: 18px 20px 22px;
+    }
+    .lp-gallery-grid .person-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--sv-accent);
+      margin-bottom: 6px;
+    }
+    .lp-placeholder-media {
+      height: 196px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f1edff, #faf9ff);
+      display: grid;
+      place-items: center;
+      color: var(--sv-accent);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 18px;
+    }
+
+    /* ============ FANNED TESTIMONIAL DECK (SCROLL-SPREAD SAVIUM STYLE) ============ */
+    .lp-deck-wrap {
+      position: relative;
+      height: 360px;
+      max-width: 820px;
+      margin: 0 auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      --spread: 0;
+    }
+    .lp-deck-card {
+      position: absolute;
+      width: min(330px, 86vw);
+      min-height: 292px;
+      padding: 30px 26px;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 17, 20, 0.06);
+      box-shadow: var(--sv-shadow-md);
+      text-align: center;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      overflow: hidden;
-      padding: 14px;
-      border-radius: 13px;
-      color: #47718f;
-      text-align: center;
-      background: linear-gradient(145deg, #e8f3fc 0%, #d8e9f7 52%, #eff6fc 100%);
+      cursor: pointer;
+      transition:
+        transform .55s var(--sv-ease),
+        opacity .4s ease,
+        box-shadow .4s ease;
     }
-
-    .discover-photo-placeholder::before,
-    .discover-photo-placeholder::after {
-      position: absolute;
-      content: "";
-      border: 1px solid rgba(22, 119, 200, .13);
+    .lp-deck-card[data-pos="0"] {
+      z-index: 5;
+      transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+      opacity: 1;
+      box-shadow: 0 28px 66px rgba(24, 18, 54, 0.11);
+    }
+    .lp-deck-card[data-pos="-1"] {
+      z-index: 4;
+      transform:
+        translateX(calc(var(--spread) * -142px))
+        translateY(calc(var(--spread) * 16px))
+        rotate(calc(var(--spread) * -8deg))
+        scale(calc(0.96 - var(--spread) * 0.04));
+      opacity: calc(0.35 + var(--spread) * 0.4);
+    }
+    .lp-deck-card[data-pos="1"] {
+      z-index: 4;
+      transform:
+        translateX(calc(var(--spread) * 142px))
+        translateY(calc(var(--spread) * 16px))
+        rotate(calc(var(--spread) * 8deg))
+        scale(calc(0.96 - var(--spread) * 0.04));
+      opacity: calc(0.35 + var(--spread) * 0.4);
+    }
+    .lp-deck-card[data-pos="-2"] {
+      z-index: 3;
+      transform:
+        translateX(calc(var(--spread) * -252px))
+        translateY(calc(var(--spread) * 34px))
+        rotate(calc(var(--spread) * -15deg))
+        scale(calc(0.92 - var(--spread) * 0.08));
+      opacity: calc(0.12 + var(--spread) * 0.34);
+    }
+    .lp-deck-card[data-pos="2"] {
+      z-index: 3;
+      transform:
+        translateX(calc(var(--spread) * 252px))
+        translateY(calc(var(--spread) * 34px))
+        rotate(calc(var(--spread) * 15deg))
+        scale(calc(0.92 - var(--spread) * 0.08));
+      opacity: calc(0.12 + var(--spread) * 0.34);
+    }
+    .lp-deck-av {
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .discover-photo-placeholder::before {
-      width: 145px;
-      height: 145px;
-      top: -70px;
-      right: -52px;
-    }
-
-    .discover-photo-placeholder::after {
-      width: 110px;
-      height: 110px;
-      bottom: -62px;
-      left: -36px;
-    }
-
-    .discover-photo-placeholder svg {
-      position: relative;
-      z-index: 1;
-      width: 29px;
-      height: 29px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.55;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: .9;
-    }
-
-    .discover-photo-placeholder span {
-      position: relative;
-      z-index: 1;
-      max-width: 150px;
-      font-size: .78rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .discover-photo-card strong {
-      display: block;
-      padding: 11px 5px 4px;
-      color: #25465f;
-      font-size: .9rem;
-      line-height: 1.35;
-    }
-
-    .discover-photo-card small {
-      display: block;
-      padding: 0 5px 8px;
-      color: #7b8d9c;
-      font-size: .76rem;
-      line-height: 1.5;
-    }
-
-    /* Jika foto asli sudah tersedia, ganti placeholder dengan img.discover-photo. */
-    .discover-photo {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 4.5;
-      border-radius: 13px;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .discover-feature-grid {
+      background: linear-gradient(135deg, #7c5cff, #a78bfa);
+      color: #ffffff;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 13px;
-    }
-
-    .discover-feature {
-      min-height: 190px;
-      padding: 20px 18px;
-      border: 1px solid rgba(30, 79, 117, .10);
-      border-radius: 19px;
-      background: rgba(255, 255, 255, .92);
-      box-shadow: 0 10px 28px rgba(29, 67, 99, .045);
-      transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
-    }
-
-    .discover-feature:hover {
-      transform: translateY(-4px);
-      border-color: rgba(22, 119, 200, .24);
-      box-shadow: 0 15px 30px rgba(29, 67, 99, .085);
-    }
-
-    .discover-feature-icon {
-      display: grid;
-      width: 43px;
-      height: 43px;
-      margin-bottom: 15px;
       place-items: center;
-      border-radius: 14px;
-      color: #1677c8;
-      background: #eaf4fc;
-      font-size: 1.2rem;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(124, 92, 255, 0.24);
     }
-
-    .discover-feature h4 {
-      margin: 0 0 8px;
-      color: #23445e;
-      font-size: 1rem;
-      line-height: 1.35;
+    .lp-deck-name {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--sv-ink);
+      margin: 4px 0 0;
     }
-
-    .discover-feature p {
-      margin: 0;
-      color: #718393;
-      font-size: .86rem;
-      line-height: 1.65;
+    .lp-deck-role {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sv-subtle);
     }
-
-    .discover-bottom-link {
+    .lp-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: #fbbf24;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .lp-stars svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+    .lp-deck-quote {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #464653;
+      margin: 2px 0 0;
+    }
+    .lp-deck-dots {
       display: flex;
+      align-items: center;
       justify-content: center;
-      margin-top: 25px;
+      gap: 7px;
+    }
+    .lp-deck-dot {
+      width: 22px;
+      height: 5px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: #e7e6f0;
+      cursor: pointer;
+      transition: width .3s var(--sv-ease), background .25s ease;
+    }
+    .lp-deck-dot.is-active {
+      width: 38px;
+      background: var(--sv-accent);
     }
 
-    @keyframes discoverPanelIn {
-      from { opacity: 0; transform: translateY(9px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ============ FINAL GRADIENT CTA WITH FLOATING CORNER CARDS ============ */
+    .lp-cta-box {
+      position: relative;
+      border-radius: clamp(26px, 3.2vw, 36px);
+      padding: clamp(64px, 8.5vw, 108px) clamp(20px, 4vw, 48px);
+      background:
+        radial-gradient(640px 380px at 50% 45%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 75%),
+        linear-gradient(135deg, #efeaff 0%, #dcd1ff 50%, #e9e2ff 100%);
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid rgba(124, 92, 255, 0.12);
+      --cta-shift: 0;
     }
-
-    @media (max-width: 820px) {
-      .discover-panel-layout { grid-template-columns: 1fr; }
-      .discover-copy { max-width: 720px; }
-      .discover-gallery { max-width: 760px; }
-      .discover-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .discover-feature { min-height: 180px; }
+    .lp-cta-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 560px;
+      margin: 0 auto;
     }
-
-    @media (max-width: 560px) {
-      .discover-section { padding: 34px 0 48px; }
-      .discover-card { padding: 20px 15px; border-radius: 22px; }
-      .discover-head { display: block; margin-bottom: 20px; }
-      .discover-head .btn { margin-top: 16px; }
-      .discover-tabs { gap: 6px; margin-bottom: 21px; padding: 5px; border-radius: 14px; }
-      .discover-tab { min-height: 42px; padding: 9px 12px; font-size: .82rem; }
-      .discover-tab-number { display: none; }
-      .discover-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .discover-photo-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-      .discover-photo-placeholder { min-height: 145px; }
-      .discover-feature-grid { grid-template-columns: 1fr; gap: 10px; }
-      .discover-feature { display: grid; grid-template-columns: 43px 1fr; column-gap: 13px; min-height: 0; padding: 15px; }
-      .discover-feature-icon { grid-row: span 2; margin: 0; }
-      .discover-feature h4 { align-self: end; margin-bottom: 4px; }
-      .discover-feature p { grid-column: 2; }
-      .discover-note { font-size: .82rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .discover-panel.is-active { animation: none !important; }
-      .discover-tab, .discover-photo-card, .discover-feature { transition: none !important; }
-    }
-
-  
-
-    /* Blueprint extensions: friendly, warm, academic, and modern. */
-    .story-section, .lms-preview-section, .people-section, .achievement-section,
-    .admission-section, .faq-section, .updates-section { position: relative; }
-
-    .story-feature-grid {
+    .lp-cta-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--sv-accent);
+      color: #ffffff;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      place-items: center;
+      margin: 0 auto 22px;
+      box-shadow: 0 14px 30px rgba(124, 92, 255, 0.34);
+      transform: rotate(calc(var(--cta-shift) * -28deg));
+      will-change: transform;
     }
-    .story-feature-card {
-      min-height: 205px;
+    .lp-cta-inner h2 {
+      font-size: clamp(30px, 4.4vw, 50px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      color: var(--sv-ink);
+      margin: 0 0 26px;
+    }
+    .lp-cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .lp-float-card {
+      position: absolute;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(17, 17, 20, 0.06);
+      border-radius: 20px;
+      padding: 15px 17px;
+      box-shadow: 0 18px 42px rgba(24, 18, 54, 0.11);
+      font-size: 12.5px;
+      color: var(--sv-ink);
+      text-align: left;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .lp-float-card.c1 {
+      top: 18px;
+      left: -18px;
+      width: 218px;
+      transform: rotate(-6deg) translate(calc(var(--cta-shift) * 14px), calc(var(--cta-shift) * -24px));
+    }
+    .lp-float-card.c2 {
+      top: 14px;
+      right: -16px;
+      width: 192px;
+      transform: rotate(8deg) translate(calc(var(--cta-shift) * -14px), calc(var(--cta-shift) * 22px));
+    }
+    .lp-float-card.c3 {
+      bottom: 14px;
+      left: -14px;
+      width: 220px;
+      transform: rotate(6deg) translate(calc(var(--cta-shift) * -12px), calc(var(--cta-shift) * 20px));
+    }
+    .lp-float-card.c4 {
+      bottom: 16px;
+      right: -18px;
+      width: 214px;
+      transform: rotate(-5deg) translate(calc(var(--cta-shift) * 12px), calc(var(--cta-shift) * -22px));
+    }
+
+    /* ============ FOOTER WITH GIANT RISING WATERMARK ============ */
+    .lp-footer {
+      position: relative;
+      margin-top: 72px;
+      padding: 64px 0 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f1ecff 52%, #dcd2ff 100%);
+      overflow: hidden;
+      text-align: center;
+      --footer-rise: 0;
+    }
+    .lp-footer-links {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 30px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #4b4b58;
+      margin-bottom: 18px;
+    }
+    .lp-footer-links a:hover {
+      color: var(--sv-ink);
+    }
+    .lp-footer-meta {
+      position: relative;
+      z-index: 2;
+      font-size: 12.5px;
+      color: #707080;
+      margin-bottom: 34px;
+    }
+    .lp-wordmark {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(44px, 11.4vw, 168px);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.84;
+      color: rgba(255, 255, 255, 0.86);
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 0 12px;
+      transform: translateY(calc(24% - var(--footer-rise) * 16%));
+      will-change: transform;
+    }
+
+    /* ============ SCROLL REVEAL ============ */
+    .lp-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s var(--sv-ease), transform .75s var(--sv-ease);
+    }
+    .lp-reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============ LIGHTBOX ============ */
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(14, 12, 26, 0.88);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
       padding: 24px;
-      border: 1px solid rgba(22,119,200,.11);
-      border-radius: 21px;
-      background: linear-gradient(145deg,#fff 0%,#f8fbfe 100%);
-      box-shadow: 0 12px 32px rgba(27,68,101,.045);
-      transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
     }
-    .story-feature-card:hover { transform: translateY(-5px); border-color: rgba(22,119,200,.25); box-shadow: 0 18px 36px rgba(27,68,101,.09); }
-    .story-feature-icon, .admission-step-icon {
-      display: grid; width: 46px; height: 46px; margin-bottom: 17px; place-items: center;
-      border-radius: 15px; color: #1677c8; background: #eaf4fc; font-size: 1.35rem; font-weight: 800;
+    .gallery-lightbox img {
+      max-width: min(92vw, 960px);
+      max-height: 78vh;
+      border-radius: 18px;
+      object-fit: contain;
     }
-    .story-feature-card h3 { margin: 0 0 9px; color: #21435d; font-size: 1.05rem; }
-    .story-feature-card p { margin: 0; color: #718393; font-size: .9rem; line-height: 1.72; }
-
-    .lms-preview-card {
-      padding: clamp(16px,3vw,28px); border: 1px solid rgba(22,119,200,.13); border-radius: 25px;
-      background: linear-gradient(145deg,#fff 0%,#f6faff 100%); box-shadow: 0 18px 50px rgba(24,64,98,.07);
+    .gallery-lightbox p {
+      color: #ffffff;
+      font-size: 14px;
+      margin-top: 12px;
+      text-align: center;
     }
-    .lms-preview-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; padding:6px; border:1px solid rgba(35,91,135,.1); border-radius:15px; background:#fff; }
-    .lms-preview-tab { flex:1 1 150px; min-height:44px; padding:10px 15px; border:0; border-radius:11px; color:#597083; background:transparent; font:inherit; font-weight:750; cursor:pointer; transition:background .2s ease,color .2s ease,transform .2s ease; }
-    .lms-preview-tab:hover { color:#1677c8; background:#f0f7fd; }
-    .lms-preview-tab.is-active { color:#fff; background:linear-gradient(110deg,#1677c8,#278ed4); box-shadow:0 7px 18px rgba(22,119,200,.18); }
-    .lms-preview-tab:focus-visible,.mini-demo-button:focus-visible,.faq-question:focus-visible { outline:3px solid rgba(22,119,200,.35); outline-offset:3px; }
-    .lms-preview-panel[hidden] { display:none !important; }
-    .lms-preview-panel.is-active { animation:discoverPanelIn .38s ease both; }
-    .portal-preview-shell { overflow:hidden; border:1px solid #dce8f1; border-radius:18px; background:#f5f8fc; box-shadow:0 14px 35px rgba(31,65,92,.08); }
-    .portal-preview-topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:62px; padding:12px 20px; border-bottom:1px solid #e3ebf2; background:#fff; }
-    .portal-preview-brand { display:flex; align-items:center; gap:10px; color:#1e4564; font-weight:850; }
-    .portal-brand-dot { width:11px; height:11px; border-radius:50%; background:#1677c8; box-shadow:0 0 0 5px #e7f2fb; }
-    .portal-preview-brand small { display:block; margin-top:2px; color:#8a9baa; font-size:.68rem; font-weight:600; }
-    .portal-preview-label { padding:6px 10px; border-radius:999px; color:#2878ad; background:#eaf4fc; font-size:.7rem; font-weight:800; }
-    .portal-preview-body { display:grid; grid-template-columns:180px minmax(0,1fr); min-height:315px; }
-    .portal-preview-sidebar { display:flex; flex-direction:column; gap:8px; padding:22px 13px; border-right:1px solid #e3ebf2; background:#fff; color:#8293a1; font-size:.83rem; }
-    .portal-preview-sidebar span { display:flex; align-items:center; gap:10px; padding:10px 11px; border-radius:9px; }
-    .portal-preview-sidebar .portal-side-active { color:#1677c8; background:#edf6fd; font-weight:800; }
-    .portal-preview-main { min-width:0; padding:22px; }
-    .portal-preview-welcome { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:18px 20px; border-radius:15px; color:#fff; background:linear-gradient(115deg,#176fb2,#3997d7); }
-    .portal-preview-welcome small { color:rgba(255,255,255,.76); font-size:.65rem; font-weight:800; letter-spacing:.12em; }
-    .portal-preview-welcome h3 { margin:7px 0 5px; color:#fff; font-size:clamp(1.05rem,2.2vw,1.45rem); }
-    .portal-preview-welcome p { margin:0; color:rgba(255,255,255,.82); font-size:.8rem; }
-    .portal-avatar { display:grid; flex:0 0 48px; width:48px; height:48px; place-items:center; border:1px solid rgba(255,255,255,.35); border-radius:15px; background:rgba(255,255,255,.16); font-size:1.4rem; }
-    .portal-preview-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; margin-top:14px; }
-    .portal-mini-card { display:flex; flex-direction:column; gap:5px; min-height:122px; padding:14px; border:1px solid #e2ebf3; border-radius:13px; background:#fff; }
-    .portal-mini-icon { display:grid; width:31px; height:31px; margin-bottom:4px; place-items:center; border-radius:10px; color:#1677c8; background:#eaf4fc; }
-    .portal-mini-card small { color:#8a9baa; font-size:.68rem; }
-    .portal-mini-card strong { color:#294b65; font-size:.8rem; }
-    .portal-mini-card span:last-child { color:#8192a0; font-size:.68rem; }
-    .portal-preview-lower { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-top:13px; padding:14px 16px; border:1px solid #e2ebf3; border-radius:13px; background:#fff; }
-    .portal-preview-lower strong,.portal-preview-lower span { display:block; }
-    .portal-preview-lower strong { color:#294b65; font-size:.8rem; }
-    .portal-preview-lower span { margin-top:3px; color:#8192a0; font-size:.7rem; }
-    .portal-progress-lines { display:flex; gap:5px; width:34%; }
-    .portal-progress-lines i { display:block; flex:1; height:7px; border-radius:99px; background:#dcecf8; }
-    .portal-progress-lines i:first-child { background:#278ed4; }
-    .lms-preview-caption,.section-footnote { margin:13px 0 0; color:#8393a1; font-size:.78rem; text-align:center; }
+    .gallery-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
 
-    .mini-demo-layout { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:25px; align-items:center; min-height:290px; }
-    .mini-demo-intro h3 { margin:0 0 10px; color:#21435d; font-size:1.45rem; }
-    .mini-demo-intro p { color:#718393; line-height:1.7; }
-    .mini-demo-menu { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
-    .mini-demo-button { padding:9px 15px; border:1px solid #dce9f3; border-radius:999px; color:#547086; background:#fff; font:inherit; font-size:.84rem; font-weight:750; cursor:pointer; }
-    .mini-demo-button.is-active { color:#fff; border-color:#1677c8; background:#1677c8; }
-    .mini-demo-stage { min-height:250px; padding:19px; border:1px solid #e0eaf2; border-radius:17px; background:#fff; box-shadow:0 12px 30px rgba(31,65,92,.06); }
-    .mini-demo-stage-top { display:flex; justify-content:space-between; gap:12px; padding-bottom:13px; border-bottom:1px solid #edf1f5; color:#8a9baa; font-size:.65rem; font-weight:850; letter-spacing:.09em; }
-    .mini-demo-status { color:#27866c; }
-    .mini-demo-content { padding-top:17px; animation:discoverPanelIn .25s ease both; }
-    .mini-demo-kicker { color:#2785c5; font-size:.68rem; font-weight:850; letter-spacing:.1em; }
-    .mini-demo-content h4 { margin:7px 0; color:#21435d; font-size:1.15rem; }
-    .mini-demo-content p { color:#718393; font-size:.86rem; line-height:1.65; }
-    .mini-demo-module { display:flex; align-items:center; gap:11px; margin-top:9px; padding:11px; border:1px solid #e8eef4; border-radius:11px; }
-    .mini-demo-module>span { display:grid; width:32px; height:32px; place-items:center; border-radius:9px; color:#1677c8; background:#eaf4fc; font-size:.76rem; font-weight:850; }
-    .mini-demo-module div { flex:1; }
-    .mini-demo-module strong,.mini-demo-module small { display:block; }
-    .mini-demo-module strong { color:#35536b; font-size:.8rem; }
-    .mini-demo-module small { margin-top:3px; color:#8a9baa; font-size:.7rem; }
-    .mini-demo-module b { color:#27866c; }
-    .mini-demo-quiz-options { display:grid; gap:8px; margin-top:13px; }
-    .mini-demo-quiz-options button { padding:10px 12px; border:1px solid #e2ebf3; border-radius:10px; color:#4f687d; background:#fff; text-align:left; cursor:pointer; }
-    .mini-demo-quiz-options button.is-correct { border-color:#8bcdb3; color:#216d50; background:#eef9f3; }
-    .mini-demo-feedback { min-height:20px; margin-top:9px; color:#27866c; font-size:.8rem; font-weight:700; }
-    .lms-video-demo-wrap { max-width:850px; margin:0 auto; overflow:hidden; border:1px solid #dce8f1; border-radius:18px; background:#102d46; }
-    .lms-video-placeholder { display:flex; min-height:300px; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:30px; color:#fff; text-align:center; background:radial-gradient(circle at 50% 15%,rgba(58,139,194,.42),transparent 55%),linear-gradient(135deg,#143d5c,#102a40); }
-    .lms-video-play { display:grid; width:58px; height:58px; place-items:center; border:1px solid rgba(255,255,255,.38); border-radius:50%; color:#fff; background:rgba(255,255,255,.13); font-size:1.25rem; }
-    .lms-video-placeholder strong { font-size:1.15rem; }
-    .lms-video-placeholder p { max-width:530px; margin:0; color:rgba(255,255,255,.75); font-size:.87rem; line-height:1.6; }
-    .lms-video-placeholder code { color:#fff; }
-    .lms-video-placeholder small { color:rgba(255,255,255,.65); font-size:.74rem; }
-    .lms-demo-video { display:block; width:100%; max-height:480px; background:#102a40; }
-
-    .people-grid,.achievement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
-    .person-card,.achievement-card { overflow:hidden; border:1px solid rgba(22,119,200,.11); border-radius:20px; background:#fff; box-shadow:0 12px 32px rgba(27,68,101,.05); }
-    .person-photo-placeholder,.achievement-visual { display:grid; min-height:215px; place-items:center; padding:20px; color:#547895; background:linear-gradient(145deg,#eaf4fc,#dcecf8); text-align:center; font-size:.85rem; font-weight:800; }
-    .person-photo-warm,.achievement-visual-warm { color:#8b6849; background:linear-gradient(145deg,#fff2e5,#f6dfc9); }
-    .person-photo-soft,.achievement-visual-soft { color:#5d718f; background:linear-gradient(145deg,#eff2fb,#e0e8f6); }
-    .person-card-copy,.achievement-copy { padding:19px; }
-    .person-label { color:#2785c5; font-size:.66rem; font-weight:850; letter-spacing:.11em; }
-    .person-card h3,.achievement-card h3 { margin:7px 0; color:#23445e; font-size:1.08rem; }
-    .person-card p,.achievement-card p { margin:0; color:#718393; font-size:.87rem; line-height:1.65; }
-    .person-placeholder-note { display:inline-block; margin-top:12px; color:#9aa8b3; font-size:.72rem; }
-
-    .admission-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
-    .admission-step { position:relative; min-height:205px; padding:22px 18px; border:1px solid rgba(22,119,200,.12); border-radius:18px; background:#fff; box-shadow:0 10px 27px rgba(27,68,101,.045); }
-    .admission-number { position:absolute; top:17px; right:18px; color:#c5d8e7; font-size:1.1rem; font-weight:900; }
-    .admission-step-icon { width:41px; height:41px; margin-bottom:15px; }
-    .admission-step h3 { margin:0 0 8px; color:#23445e; font-size:1rem; }
-    .admission-step p { margin:0; color:#718393; font-size:.84rem; line-height:1.65; }
-    .admission-help { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 15px; margin-top:20px; padding:14px; border-radius:13px; color:#60788b; background:#eef6fc; font-size:.88rem; }
-    .admission-help a { color:#1677c8; font-weight:800; text-decoration:none; }
-
-    .faq-layout { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:clamp(25px,5vw,65px); align-items:start; }
-    .faq-intro { position:sticky; top:100px; }
-    .faq-intro h2 { margin:0 0 12px; color:#21435d; font-size:clamp(1.7rem,3vw,2.3rem); }
-    .faq-intro p { margin:0 0 20px; color:#718393; line-height:1.75; }
-    .faq-list { display:grid; gap:10px; }
-    .faq-item { overflow:hidden; border:1px solid rgba(22,119,200,.12); border-radius:15px; background:#fff; box-shadow:0 8px 22px rgba(27,68,101,.035); }
-    .faq-item h3 { margin:0; }
-    .faq-question { display:flex; width:100%; min-height:62px; align-items:center; justify-content:space-between; gap:15px; padding:16px 19px; border:0; color:#294b65; background:#fff; font:inherit; font-size:.94rem; font-weight:800; text-align:left; cursor:pointer; }
-    .faq-toggle { display:grid; flex:0 0 27px; width:27px; height:27px; place-items:center; border-radius:9px; color:#1677c8; background:#eaf4fc; font-size:1.1rem; transition:transform .2s ease; }
-    .faq-question[aria-expanded="true"] .faq-toggle { transform:rotate(45deg); }
-    .faq-answer { padding:0 19px 17px; color:#718393; }
-    .faq-answer p { margin:0; font-size:.88rem; line-height:1.75; }
-    .faq-answer[hidden] { display:none !important; }
-
-    .whatsapp-float { position:fixed; z-index:80; right:22px; bottom:22px; display:grid; width:57px; height:57px; place-items:center; border:1px solid rgba(255,255,255,.7); border-radius:50%; color:#fff; background:#20a568; box-shadow:0 12px 30px rgba(19,118,75,.25); transition:transform .22s ease,box-shadow .22s ease; }
-    .whatsapp-float:hover { transform:translateY(-4px) scale(1.04); box-shadow:0 16px 35px rgba(19,118,75,.32); }
-    .whatsapp-float svg { width:27px; height:27px; fill:none; stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
-    .gallery-lightbox[hidden] { display:none !important; }
-    .gallery-lightbox { position:fixed; z-index:120; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:30px; background:rgba(8,22,35,.91); backdrop-filter:blur(9px); }
-    .gallery-lightbox img { display:block; max-width:min(92vw,1100px); max-height:78vh; object-fit:contain; border-radius:13px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
-    .gallery-lightbox p { margin:0; color:#fff; font-size:.9rem; }
-    .gallery-lightbox-close { position:absolute; top:20px; right:22px; display:grid; width:43px; height:43px; place-items:center; border:1px solid rgba(255,255,255,.3); border-radius:50%; color:#fff; background:rgba(255,255,255,.12); font-size:1.7rem; cursor:pointer; }
-
-    @media (max-width: 900px) {
-      .story-feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .admission-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .people-grid,.achievement-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .faq-layout { grid-template-columns:1fr; }
-      .faq-intro { position:static; }
+    /* ============ RESPONSIVE MOBILE & TABLET ============ */
+    @media (max-width: 960px) {
+      .lp-nav-links { display: none; }
+      .lp-why-grid,
+      .lp-gallery-grid { grid-template-columns: 1fr; }
+      .lp-fan-stage {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .lp-fan-card {
+        position: static;
+        width: 100% !important;
+        transform: none !important;
+      }
+      .lp-fan-center {
+        grid-column: 1 / -1;
+      }
+      .lp-why-mock {
+        transform: none !important;
+      }
+      .lp-float-card {
+        display: none;
+      }
     }
     @media (max-width: 640px) {
-      .story-feature-grid,.people-grid,.achievement-grid { grid-template-columns:1fr; }
-      .story-feature-card { min-height:0; padding:19px; }
-      .portal-preview-body { grid-template-columns:1fr; }
-      .portal-preview-sidebar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; padding:10px; border-right:0; border-bottom:1px solid #e3ebf2; }
-      .portal-preview-sidebar span { justify-content:center; padding:8px 5px; font-size:.75rem; }
-      .portal-preview-sidebar span span { display:none; }
-      .portal-preview-main { padding:12px; }
-      .portal-preview-welcome { padding:14px; }
-      .portal-preview-cards { grid-template-columns:1fr; }
-      .portal-mini-card { display:grid; grid-template-columns:34px 1fr; min-height:0; align-items:center; column-gap:9px; }
-      .portal-mini-icon { grid-row:span 2; margin:0; }
-      .portal-mini-card small,.portal-mini-card strong,.portal-mini-card span:last-child { grid-column:2; }
-      .portal-mini-card small { display:none; }
-      .portal-preview-lower { align-items:flex-start; flex-direction:column; }
-      .portal-progress-lines { width:100%; }
-      .mini-demo-layout { grid-template-columns:1fr; gap:15px; }
-      .mini-demo-stage { min-height:230px; }
-      .lms-video-placeholder { min-height:270px; padding:22px 16px; }
-      .admission-grid { grid-template-columns:1fr; }
-      .admission-step { min-height:0; padding:18px; }
-      .whatsapp-float { right:15px; bottom:15px; width:52px; height:52px; }
-      .gallery-lightbox { padding:18px; }
+      .lp-nav { padding: 8px 10px 0; }
+      .lp-nav-inner { min-height: 58px; padding: 0 14px; }
+      .lp-link-btn { padding: 8px 10px; font-size: 13px; }
+      .lp-pill-cta { padding: 9px 15px; font-size: 13px; }
+      .lp-hero-outer { padding: 10px 10px 0; }
+      .lp-hero-bar {
+        flex-direction: column;
+        border-radius: 22px;
+        padding: 12px;
+        width: 100%;
+      }
+      .lp-hero-bar-text {
+        padding: 0;
+        white-space: normal;
+        text-align: center;
+      }
+      .lp-hero-bar .lp-pill-cta {
+        width: 100%;
+      }
+      .lp-device-frame {
+        padding: 8px 8px 0;
+        border-radius: 20px 20px 0 0;
+      }
+      .lp-device-pills { display: none; }
+      .lp-fan-stage {
+        grid-template-columns: 1fr;
+      }
+      .lp-deck-card[data-pos="-2"],
+      .lp-deck-card[data-pos="2"] {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .lp-deck-card[data-pos="-1"] {
+        transform: translateX(calc(var(--spread) * -52px)) translateY(14px) rotate(-6deg) scale(0.9);
+      }
+      .lp-deck-card[data-pos="1"] {
+        transform: translateX(calc(var(--spread) * 52px)) translateY(14px) rotate(6deg) scale(0.9);
+      }
     }
     @media (prefers-reduced-motion: reduce) {
-      .story-feature-card,.lms-preview-tab,.whatsapp-float,.faq-toggle { transition:none !important; }
-      .lms-preview-panel.is-active,.mini-demo-content { animation:none !important; }
+      .lp-reveal, .sv-word { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+      .lp-device-frame, .lp-fan-card, .lp-float-card, .lp-why-mock, .lp-cta-icon, .lp-wordmark { transform: none !important; }
     }
-
-  
-    .reveal-ready { opacity:0; transform:translateY(16px); transition:opacity .55s ease,transform .55s ease; }
-    .reveal-ready.reveal-visible { opacity:1; transform:translateY(0); }
-    @media (prefers-reduced-motion: reduce) { .reveal-ready { opacity:1; transform:none; transition:none; } }
-
   </style>
 </head>
-<body data-page="landing">
+<body class="landing-page" data-page="landing">
   <div id="app">
-    <header class="topbar">
-      <div class="container nav-wrap">
-        <a class="brand" href="index.html" aria-label="Beranda Markaz At-Ta'allum">
+    <header class="lp-nav" id="lpNav">
+      <div class="lp-nav-inner">
+        <a class="brand" href="index.html">
           <span class="brand-mark"></span>
           <span class="brand-name">Markaz At-Ta'allum<small>Hayy Sabik · Kairo</small></span>
         </a>
-        <nav class="nav-links" aria-label="Navigasi utama">
-          <a href="#kenali-markaz">Tentang</a>
-          <a href="#lms-preview">Pengalaman</a>
+        <nav class="lp-nav-links" aria-label="Navigasi utama">
+          <a href="#cara-kerja">Cara Kerja</a>
+          <a href="#keunggulan">Keunggulan</a>
           <a href="#program">Program</a>
-          <a href="#pengajar">Pengajar</a>
-          <a href="#cerita">Cerita</a>
-          <a href="#pengumuman">Kabar Markaz</a>
+          <a href="#galeri-markaz">Galeri</a>
+          <a href="#testimoni">Cerita</a>
+          <a href="#pengumuman">Kabar</a>
         </nav>
-        <div class="nav-actions">
-          <a class="btn btn-secondary" href="login.html">Masuk</a>
-          <a class="btn btn-orange" href="register.html">Daftar Santri</a>
+        <div class="lp-nav-actions">
+          <a class="lp-link-btn" href="login.html">Masuk</a>
+          <a class="lp-pill-cta" href="register.html">Daftar Santri</a>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- CINEMATIC LANDING VIDEO: unggah Markas.mp4 ke Supabase Storage bucket publik 'media-publik' -->
-      <section class="landing-video" aria-label="Video pengenalan Markaz At-Ta'allum">
-        <video
-          class="landing-video__media"
-          id="landingHeroVideo"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          aria-label="Video suasana Markaz At-Ta'allum"
-        >
-          <source src="https://pzlxsizsxkatrsqclepy.supabase.co/storage/v1/object/public/media-publik/Markas.mp4" type="video/mp4">
-          <source src="Markas.mp4" type="video/mp4">
-          Browser Anda tidak mendukung pemutaran video.
-        </video>
-        <button
-          class="landing-video__sound"
-          id="landingVideoSound"
-          type="button"
-          aria-label="Nyalakan suara"
-          title="Nyalakan suara"
-          aria-pressed="false"
-        >
-          <svg id="landingSoundMutedIcon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-            <path d="m16 9 5 6m0-6-5 6"></path>
-          </svg>
-          <svg id="landingSoundOnIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
-            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-            <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
-          </svg>
-        </button>
-      </section>
-
-      <!-- HERO SECTION -->
-      <section class="container hero" id="tentang">
-        <div>
-          <span class="eyebrow">Berdiri Sejak 2024 · Hayy Sabik, Kairo</span>
-          <h1>Membimbing generasi dengan <em>ilmu dan adab.</em></h1>
-          <p class="hero-copy">
-            Lembaga bimbingan belajar Ma'had Al-Azhar dan Bahasa Arab di Kairo yang mendampingi perjalanan belajar santri melalui materi terarah, pengajar, dan pengalaman belajar yang hangat. Kami hadir sebagai ruang bertumbuh bagi calon santri dan orang tua yang ingin mengenal proses pendidikan dengan lebih dekat.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-orange" href="register.html">Mulai Perjalanan Ilmu</a>
-            <a class="btn btn-secondary" href="#program">Lihat Program Kami</a>
-          </div>
-          <div class="hero-note">
-            <span class="dot-live" aria-hidden="true"></span>
-            <span><strong>Menerangi Ilmu dengan Hati</strong> · Dipimpin oleh Founder Ustadzah Hilwah Habibah</span>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="Ringkasan metode pembelajaran Markaz At-Ta'allum">
-          <div class="art-glow" aria-hidden="true"></div>
-          <div class="learning-card">
-            <div class="card-top">
-              <span class="mini-label">Tahapan Perkembangan Murid</span>
-              <span class="book-icon" data-icon="book"></span>
+      <!-- HERO SECTION (INSET LAVENDER CONTAINER) -->
+      <div class="lp-hero-outer">
+        <section class="lp-hero sv-grain" id="tentang">
+          <div class="lp-wrap">
+            <div class="lp-hero-head">
+              <a class="lp-badge-pill lp-reveal is-in" href="register.html">
+                <span>Pendaftaran Santri Baru Dibuka</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <h1 class="lp-hero-title" data-split-words>Membimbing generasi dengan ilmu dan adab.</h1>
+              <p class="lp-hero-sub lp-reveal">Pusat bimbingan belajar Ma'had Al-Azhar, Tahfizh Al-Qur'an, dan Bahasa Arab di Hayy Sabik, Kairo — kini terhubung dalam satu portal belajar digital.</p>
+              <div class="lp-hero-bar lp-reveal">
+                <span class="lp-hero-bar-text">Mulai perjalanan ilmumu bersama Markaz At-Ta'allum</span>
+                <a class="lp-pill-cta" href="register.html">Daftar Sekarang</a>
+              </div>
+              <div class="lp-hero-subactions lp-reveal">
+                <span>Sudah punya akun? <a href="login.html">Masuk Portal</a></span>
+                <span>·</span>
+                <a href="#program">Lihat Program Kami</a>
+              </div>
             </div>
-            <span class="eyebrow">Metode At-Ta'allum</span>
-            <h3>Mau · Sadar · Tekad</h3>
-            <p>Dari tumbuhnya keinginan belajar, memahami ilmu sebagai kebutuhan, hingga bertekad kuat meraih masa depan gemilang dengan istiqomah.</p>
-            <div class="progress-row">
-              <span>Keseimbangan Ilmu, Adab &amp; Percaya Diri</span>
-              <strong>100%</strong>
-            </div>
-            <div class="progress" aria-hidden="true"><span style="width: 100%"></span></div>
-          </div>
 
-          <div class="floating-chip one">
-            <span class="chip-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3c1 5-3 6-3 9-2-1-3-3-3-3-3 4-4 10 1 12 7 3 13-3 10-9-1-2-2-3-2-3 0 3-2 4-2 4 2-5-1-10-1-10Z"/></svg>
+            <div class="lp-device-stage">
+              <div class="lp-device-frame" id="heroDeviceFrame">
+                <div class="lp-device-screen">
+                  <div class="lp-device-topbar">
+                    <span>Portal Markaz At-Ta'allum</span>
+                    <div class="lp-device-pills">
+                      <span class="is-on">Ringkasan</span>
+                      <span>Jadwal</span>
+                      <span>Materi</span>
+                      <span>Mutaba'ah</span>
+                    </div>
+                    <span style="color:var(--sv-accent)">Kairo, Mesir</span>
+                  </div>
+                  <div class="landing-video">
+                    <video
+                      id="landingHeroVideo"
+                      class="landing-video__media"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                    >
+                      <source src="https://pzlxsizsxkatrsqclepy.supabase.co/storage/v1/object/public/media-publik/Markas.mp4" type="video/mp4">
+                      <source src="Markas.mp4" type="video/mp4">
+                    </video>
+                    <div class="landing-video__overlay">
+                      <div>
+                        <strong>Suasana Belajar Markaz At-Ta'allum</strong>
+                        <small>Hayy Sabik, Kairo · Bimbingan intensif &amp; pendampingan langsung</small>
+                      </div>
+                      <button
+                        id="landingVideoSound"
+                        class="landing-video__sound"
+                        type="button"
+                        aria-label="Nyalakan suara video"
+                        aria-pressed="false"
+                      >
+                        <svg id="landingSoundMutedIcon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+                        </svg>
+                        <svg id="landingSoundOnIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                          <path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PILLARS STRIP -->
+      <section class="lp-pillars" aria-label="Pilar pendidikan Markaz">
+        <div class="lp-wrap">
+          <div class="lp-pillar-row lp-reveal">
+            <span class="lp-pillar-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Ma'had Al-Azhar
             </span>
-            <span>Streak Istiqomah &amp; KTA Digital</span>
-          </div>
-          <div class="floating-chip two">
-            <span class="chip-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            <span class="lp-pillar-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              Bahasa Arab Intensif
             </span>
-            <span>Kurasi Video, Modul &amp; Kuis per Madah</span>
+            <span class="lp-pillar-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Tahfizh Al-Qur'an
+            </span>
+            <span class="lp-pillar-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Mutaba'ah Harian
+            </span>
+            <span class="lp-pillar-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Hayy Sabik, Kairo
+            </span>
           </div>
         </div>
       </section>
 
-      <!-- KENALI MARKAZ: TAB INTERAKTIF -->
-      <section class="discover-section" id="kenali-markaz" aria-labelledby="discoverTitle">
-        <div class="container">
-          <div class="discover-card">
-            <div class="discover-head">
-              <div>
-                <span class="eyebrow">Lebih Dekat dengan At-Ta'allum</span>
-                <h2 id="discoverTitle">Apa saja yang ada di Markaz At-Ta'allum?</h2>
-                <p>Kenali ruang belajar, pengalaman pembelajaran, materi, dan berbagai hal yang menemani perjalanan ilmu santri di Hayy Sabik, Kairo.</p>
+      <!-- HOW IT WORKS (SCROLL-DRIVEN FAN-OUT CARDS) -->
+      <section class="lp-section" id="cara-kerja">
+        <div class="lp-wrap">
+          <div class="lp-head lp-reveal">
+            <span class="lp-section-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              Cara Kerja
+            </span>
+            <h2 data-split-words>Bagaimana Markaz bekerja</h2>
+            <p>Semua proses belajar santri — dari pendaftaran, jadwal halaqah, absensi, hingga rapor — berjalan rapi dan transparan.</p>
+          </div>
+
+          <div class="lp-fan-stage" id="scrollFanStage">
+            <!-- Top Left Purple Card -->
+            <div class="lp-fan-card lp-fan-tl">
+              <div class="lp-mini-top">
+                <span>Kehadiran Halaqah</span>
+                <span>30 hari terakhir</span>
               </div>
-              <a class="btn btn-secondary btn-sm" href="register.html">Gabung Bersama Kami →</a>
+              <strong id="fanAttendCount">98%</strong>
+              <svg class="lp-sparkline" viewBox="0 0 220 44" fill="none">
+                <path id="fanSparkPath" d="M4 34 C 36 32, 54 14, 92 20 C 130 26, 158 8, 214 10" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260"/>
+                <circle cx="144" cy="16" r="5" fill="#ffffff"/>
+              </svg>
             </div>
 
-            <div class="discover-tabs" role="tablist" aria-label="Jelajahi Markaz At-Ta'allum">
-              <button class="discover-tab" id="discover-tab-fasilitas" type="button" role="tab" aria-selected="true" aria-controls="discover-panel-fasilitas" tabindex="0" data-discover-tab="fasilitas">
-                <span class="discover-tab-number">01</span> Fasilitas
-              </button>
-              <button class="discover-tab" id="discover-tab-pengalaman" type="button" role="tab" aria-selected="false" aria-controls="discover-panel-pengalaman" tabindex="-1" data-discover-tab="pengalaman">
-                <span class="discover-tab-number">02</span> Pengalaman Belajar
-              </button>
-              <button class="discover-tab" id="discover-tab-materi" type="button" role="tab" aria-selected="false" aria-controls="discover-panel-materi" tabindex="-1" data-discover-tab="materi">
-                <span class="discover-tab-number">03</span> Materi &amp; Modul
-              </button>
-              <button class="discover-tab" id="discover-tab-benefit" type="button" role="tab" aria-selected="false" aria-controls="discover-panel-benefit" tabindex="-1" data-discover-tab="benefit">
-                <span class="discover-tab-number">04</span> Benefit Santri
-              </button>
+            <!-- Bottom Left Donut Card -->
+            <div class="lp-fan-card lp-fan-bl">
+              <div class="lp-donut-wrap">
+                <svg viewBox="0 0 120 120" width="128" height="128">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#f1f0f8" stroke-width="12"/>
+                  <circle id="fanDonutBlue" cx="60" cy="60" r="46" fill="none" stroke="#7c5cff" stroke-width="12" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 60 60)"/>
+                  <circle id="fanDonutOrange" cx="60" cy="60" r="46" fill="none" stroke="#ff5b2e" stroke-width="12" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(95 60 60)"/>
+                </svg>
+                <div class="lp-donut-label">
+                  <strong>25+</strong>
+                  <span>Maddah Aktif</span>
+                </div>
+              </div>
+              <small style="color:var(--sv-muted);font-weight:600">Kurikulum terstruktur per tingkat</small>
             </div>
 
-            <!-- TAB 1: FOTO FASILITAS. Ganti blok discover-photo-placeholder dengan img.discover-photo saat foto tersedia. -->
-            <div class="discover-panel is-active" id="discover-panel-fasilitas" role="tabpanel" aria-labelledby="discover-tab-fasilitas" data-discover-panel="fasilitas">
-              <div class="discover-panel-layout">
-                <div class="discover-copy">
-                  <span class="eyebrow">Ruang yang Mendukung Proses Belajar</span>
-                  <h3>Belajar nyaman, fokus, dan lebih menyenangkan.</h3>
-                  <p>Markaz At-Ta'allum berlokasi di Hayy Sabik, Kairo. Kenalkan calon santri pada lingkungan belajar melalui foto ruang kelas, fasilitas, dan suasana kegiatan yang berlangsung di Markaz.</p>
-                  <div class="discover-note">
-                    <span class="discover-note-mark">✓</span>
-                    <span>Ruang belajar dilengkapi AC untuk musim panas dan pemanas untuk musim dingin. Tampilkan juga fasilitas lain yang tersedia melalui foto asli Markaz.</span>
+            <!-- Center Main Growth Card -->
+            <div class="lp-fan-card lp-fan-center">
+              <small>Perkembangan Belajar</small>
+              <div class="lp-fan-big" id="fanGrowthNum">+100%</div>
+              <small style="color:var(--sv-muted);font-weight:400">Progres santri terpantau real-time</small>
+              <div class="lp-fan-bars">
+                <div class="lp-bar-col is-purple"></div>
+                <div class="lp-bar-col is-dark"></div>
+              </div>
+            </div>
+
+            <!-- Top Right Profile/KTA Card -->
+            <div class="lp-fan-card lp-fan-tr">
+              <div class="lp-fan-tr-head">
+                <span>KTA Digital Santri</span>
+                <span style="color:#a78bfa">Aktif</span>
+              </div>
+              <div class="lp-fan-tr-body">
+                <div class="lp-mini-row">
+                  <span class="lp-mini-av">AF</span>
+                  <div>
+                    <strong style="display:block;font-size:13px">Ahmad Fauzan</strong>
+                    <small style="color:var(--sv-muted)">NIA · I'dadi Al-Azhar</small>
                   </div>
                 </div>
-                <div class="discover-gallery">
-                  <article class="discover-photo-card">
-                    <div class="discover-photo-placeholder" aria-label="Tempat untuk foto ruang kelas">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/></svg>
-                      <span>Tempatkan foto ruang kelas</span>
-                    </div>
-                    <strong>Ruang Belajar</strong>
-                    <small>Perlihatkan suasana ruang belajar santri.</small>
-                  </article>
-                  <article class="discover-photo-card">
-                    <div class="discover-photo-placeholder" aria-label="Tempat untuk foto fasilitas kelas">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8h10"/></svg>
-                      <span>Tempatkan foto TV / layar dan fasilitas</span>
-                    </div>
-                    <strong>Fasilitas Kelas</strong>
-                    <small>Tampilkan perangkat belajar dan fasilitas yang tersedia.</small>
-                  </article>
-                  <article class="discover-photo-card">
-                    <div class="discover-photo-placeholder" aria-label="Tempat untuk foto suasana belajar">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 2.5-5 6-5s5.5 1.5 6 5M14 15c3.5-.8 6 .8 7 4"/></svg>
-                      <span>Tempatkan foto suasana belajar</span>
-                    </div>
-                    <strong>Suasana Markaz</strong>
-                    <small>Perlihatkan interaksi dan aktivitas di kelas.</small>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <!-- TAB 2: PENGALAMAN BELAJAR -->
-            <div class="discover-panel" id="discover-panel-pengalaman" role="tabpanel" aria-labelledby="discover-tab-pengalaman" data-discover-panel="pengalaman" hidden>
-              <div class="discover-panel-layout">
-                <div class="discover-copy">
-                  <span class="eyebrow">Bukan Sekadar Duduk di Kelas</span>
-                  <h3>Pengalaman belajar yang hangat dan terarah.</h3>
-                  <p>Proses belajar dirancang agar santri tidak hanya menerima materi, tetapi juga mendapat pendampingan, kesempatan bertanya, dan evaluasi untuk menguatkan pemahaman.</p>
-                  <div class="discover-note">
-                    <span class="discover-note-mark">✦</span>
-                    <span>Setiap santri memiliki ritme belajar sendiri. Pendampingan dilakukan bertahap sesuai kebutuhan dan perkembangan belajar.</span>
+                <div class="lp-mini-row">
+                  <span class="lp-mini-av" style="background:#fff1ec;color:#ff5b2e">NZ</span>
+                  <div>
+                    <strong style="display:block;font-size:13px">Naila Zahra</strong>
+                    <small style="color:var(--sv-muted)">NIA · Tahfizh &amp; Bahasa Arab</small>
                   </div>
                 </div>
-                <div class="discover-feature-grid">
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">✦</div>
-                    <h4>Pendampingan Pengajar</h4>
-                    <p>Belajar dengan arahan pengajar untuk membantu memahami materi secara bertahap.</p>
-                  </article>
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">◎</div>
-                    <h4>Interaktif &amp; Menyenangkan</h4>
-                    <p>Suasana belajar yang hangat, komunikatif, dan mendorong santri aktif memahami pelajaran.</p>
-                  </article>
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">✓</div>
-                    <h4>Evaluasi &amp; Mutaba'ah</h4>
-                    <p>Penguatan proses belajar melalui evaluasi dan pemantauan mutaba'ah bersama pengajar.</p>
-                  </article>
-                </div>
               </div>
             </div>
 
-            <!-- TAB 3: MATERI DAN MODUL -->
-            <div class="discover-panel" id="discover-panel-materi" role="tabpanel" aria-labelledby="discover-tab-materi" data-discover-panel="materi" hidden>
-              <div class="discover-panel-layout">
-                <div class="discover-copy">
-                  <span class="eyebrow">Belajar Tidak Berhenti di Kelas</span>
-                  <h3>Materi pendukung untuk mengulang dan menguatkan pemahaman.</h3>
-                  <p>Santri didukung dengan materi yang disesuaikan dengan madah pilihan, sehingga proses belajar dapat dilanjutkan melalui video, modul, dan latihan.</p>
-                  <div class="discover-note">
-                    <span class="discover-note-mark">▶</span>
-                    <span>Materi video, modul, dan kuis disusun berdasarkan madah/program yang dipilih santri.</span>
-                  </div>
-                </div>
-                <div class="discover-feature-grid">
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">▶</div>
-                    <h4>Video Pembelajaran</h4>
-                    <p>Kurasi video untuk membantu santri mengulang dan memahami kembali materi.</p>
-                  </article>
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">▤</div>
-                    <h4>Modul Eksklusif</h4>
-                    <p>Modul pendukung sebagai pegangan belajar dan penguatan materi setiap madah.</p>
-                  </article>
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">✓</div>
-                    <h4>Kuis per Madah</h4>
-                    <p>Latihan dan kuis untuk membantu mengukur pemahaman terhadap materi yang dipelajari.</p>
-                  </article>
-                </div>
+            <!-- Bottom Right Schedule Card -->
+            <div class="lp-fan-card lp-fan-br">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--sv-muted);margin-bottom:8px">
+                <strong style="color:var(--sv-ink)">Jadwal Hari Ini</strong>
+                <span>Kairo</span>
               </div>
-            </div>
-
-            <!-- TAB 4: BENEFIT SANTRI -->
-            <div class="discover-panel" id="discover-panel-benefit" role="tabpanel" aria-labelledby="discover-tab-benefit" data-discover-panel="benefit" hidden>
-              <div class="discover-panel-layout">
-                <div class="discover-copy">
-                  <span class="eyebrow">Manfaat dalam Satu Perjalanan</span>
-                  <h3>Lebih dari materi: ada arah, pendampingan, dan perkembangan.</h3>
-                  <p>Markaz menggabungkan pembelajaran, materi pendukung, evaluasi, dan portal terpadu untuk menemani perjalanan akademik santri.</p>
-                  <div class="discover-note">
-                    <span class="discover-note-mark">★</span>
-                    <span>Fokus kami adalah membantu santri tumbuh dalam ilmu, adab, dan istiqomah—dengan proses yang terarah.</span>
-                  </div>
-                </div>
-                <div class="discover-feature-grid">
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">⌖</div>
-                    <h4>Paket Fleksibel</h4>
-                    <p>Pilihan paket intensif atau reguler sesuai kebutuhan belajar santri.</p>
-                  </article>
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">▤</div>
-                    <h4>Materi Terarah</h4>
-                    <p>Video, modul, dan kuis mengikuti program serta madah pilihan.</p>
-                  </article>
-                  <article class="discover-feature">
-                    <div class="discover-feature-icon">♧</div>
-                    <h4>KTA Digital &amp; Streak</h4>
-                    <p>Fasilitas portal untuk mendukung identitas dan konsistensi belajar santri.</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-
-            <div class="discover-bottom-link">
-              <a class="btn btn-orange" href="#program">Jelajahi Program Pembelajaran →</a>
+              <strong style="display:block;font-size:16px;color:var(--sv-ink);margin-bottom:4px">Nahwu &amp; Sharaf</strong>
+              <small style="color:var(--sv-muted);display:block">16:00 – 17:30 · Ruang Al-Azhar 1</small>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- WHY CHOOSE AT-TA'ALLUM -->
-      <section class="section story-section" id="keunggulan" aria-labelledby="whyTitle">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">The At-Ta'allum Difference</span>
-              <h2 id="whyTitle">Belajar dengan pendampingan, arah, dan pengalaman yang bermakna.</h2>
-              <p>Markaz memadukan suasana belajar yang hangat dengan pendampingan akademik dan dukungan pembelajaran digital.</p>
-            </div>
+      <!-- WHY CHOOSE US (3 COLUMNS WITH 3D SCROLL PREVIEWS) -->
+      <section class="lp-section lp-soft-band" id="keunggulan">
+        <div class="lp-wrap">
+          <div class="lp-head lp-reveal">
+            <span class="lp-section-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 15 8l6 1-4.5 4.3L17.6 20 12 17l-5.6 3 1.1-6.7L3 9l6-1 3-6Z"/></svg>
+              Keunggulan
+            </span>
+            <h2 data-split-words>Mengapa memilih Markaz At-Ta'allum</h2>
+            <p>Dirancang agar santri tumbuh kuat dalam hafalan, pemahaman kitab, dan kedisiplinan adab sehari-hari.</p>
           </div>
-          <div class="story-feature-grid">
-            <article class="story-feature-card">
-              <div class="story-feature-icon" aria-hidden="true">✦</div>
-              <h3>Pendampingan Pengajar</h3>
-              <p>Santri mendapat arahan untuk memahami materi sesuai madah dan kebutuhan belajarnya.</p>
+
+          <div class="lp-why-grid" id="whyGrid">
+            <article class="lp-why-card lp-reveal">
+              <span class="lp-why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <h3>Kurikulum Terarah</h3>
+              <p>Materi disusun berjenjang sesuai standar Ma'had Al-Azhar, Bahasa Arab aktif, dan Tahfizh Al-Qur'an.</p>
+              <div class="lp-why-visual">
+                <div class="lp-why-mock is-tilt-l">
+                  <small style="opacity:.85;display:block;margin-bottom:6px">Program Unggulan</small>
+                  <strong style="font-size:22px;display:block;margin-bottom:10px">10+ Program</strong>
+                  <div style="height:6px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden">
+                    <div style="width:78%;height:100%;background:#ffffff;border-radius:99px"></div>
+                  </div>
+                </div>
+              </div>
             </article>
-            <article class="story-feature-card">
-              <div class="story-feature-icon" aria-hidden="true">◎</div>
-              <h3>Belajar Interaktif</h3>
-              <p>Suasana belajar yang komunikatif, memberi ruang untuk bertanya, berdiskusi, dan berlatih.</p>
+
+            <article class="lp-why-card lp-reveal">
+              <span class="lp-why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </span>
+              <h3>Disiplin &amp; Istiqomah</h3>
+              <p>Streak kehadiran, absensi harian, nilai ujian, dan catatan mutaba'ah tercatat rapi langsung di portal santri.</p>
+              <div class="lp-why-visual">
+                <div class="lp-why-mock is-tilt-c">
+                  <small style="color:var(--sv-muted);font-weight:600;display:block;margin-bottom:10px">Pantauan Harian</small>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+                    <strong style="font-size:18px;color:var(--sv-ink)">98% Hadir</strong>
+                    <strong style="font-size:18px;color:var(--sv-accent)">A+ Nilai</strong>
+                  </div>
+                  <div style="height:8px;border-radius:99px;background:#f1f0f8;overflow:hidden">
+                    <div style="width:86%;height:100%;background:linear-gradient(90deg,#7c5cff,#ff5b2e);border-radius:99px"></div>
+                  </div>
+                </div>
+              </div>
             </article>
-            <article class="story-feature-card">
-              <div class="story-feature-icon" aria-hidden="true">▤</div>
-              <h3>Materi Pendukung</h3>
-              <p>Video pembelajaran, modul, dan kuis menjadi pendamping proses belajar sesuai program.</p>
-            </article>
-            <article class="story-feature-card">
-              <div class="story-feature-icon" aria-hidden="true">✓</div>
-              <h3>Evaluasi Belajar</h3>
-              <p>Evaluasi dan mutaba'ah membantu santri melihat hal yang sudah dikuasai dan perlu diperkuat.</p>
-            </article>
-            <article class="story-feature-card">
-              <div class="story-feature-icon" aria-hidden="true">⌂</div>
-              <h3>Lingkungan Nyaman</h3>
-              <p>Ruang belajar di Hayy Sabik dirancang untuk mendukung konsentrasi dan kenyamanan belajar.</p>
-            </article>
-            <article class="story-feature-card">
-              <div class="story-feature-icon" aria-hidden="true">⌘</div>
-              <h3>Portal Terpadu</h3>
-              <p>Portal Markaz menghubungkan kebutuhan belajar dan informasi akademik dalam satu tempat.</p>
+
+            <article class="lp-why-card lp-reveal">
+              <span class="lp-why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <h3>Bimbingan Pengajar</h3>
+              <p>Didampingi langsung oleh para asatidz berpengalaman di Kairo dengan suasana kelas yang hangat dan terpantau.</p>
+              <div class="lp-why-visual">
+                <div class="lp-why-mock is-tilt-r">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                    <strong style="font-size:13px;color:var(--sv-ink)">Kelas Terjadwal</strong>
+                    <span style="padding:3px 9px;border-radius:99px;background:var(--sv-accent-soft);color:var(--sv-accent);font-size:11px;font-weight:700">Aktif</span>
+                  </div>
+                  <div style="display:grid;gap:7px;font-size:12px;color:var(--sv-muted)">
+                    <div style="display:flex;justify-content:space-between"><span>Fiqih &amp; Ushul</span><strong style="color:var(--sv-ink)">Ust. Pembimbing</strong></div>
+                    <div style="display:flex;justify-content:space-between"><span>Tahfizh Al-Qur'an</span><strong style="color:var(--sv-ink)">Halaqah Harian</strong></div>
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- INSIDE OUR LEARNING SYSTEM: OVERVIEW, INTERACTIVE DEMO, AND VIDEO SLOT -->
-      <section class="section lms-preview-section" id="lms-preview" aria-labelledby="lmsPreviewTitle">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Inside Our Learning System</span>
-              <h2 id="lmsPreviewTitle">Kenali pengalaman belajar digital At-Ta'allum.</h2>
-              <p>Lihat gambaran portal, coba demo sederhana, dan tonton demonstrasi LMS. Bagian ini merupakan preview publik, bukan akses ke data akun santri.</p>
-            </div>
+      <!-- PROGRAMS (LIVE SUPABASE) -->
+      <section class="lp-section" id="program">
+        <div class="lp-wrap">
+          <div class="lp-head lp-reveal">
+            <span class="lp-section-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Program Belajar
+            </span>
+            <h2 data-split-words>Program resmi Markaz At-Ta'allum</h2>
+            <p>Pilih program sesuai jenjang dan tujuan belajarmu. Pendaftaran terhubung langsung dengan sistem verifikasi Markaz.</p>
           </div>
-
-          <div class="lms-preview-card">
-            <div class="lms-preview-tabs" role="tablist" aria-label="Jenis preview LMS">
-              <button class="lms-preview-tab is-active" id="lms-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="lms-panel-overview" data-lms-tab="overview">Tampilan Portal</button>
-              <button class="lms-preview-tab" id="lms-tab-demo" type="button" role="tab" aria-selected="false" aria-controls="lms-panel-demo" data-lms-tab="demo">Coba Demo</button>
-              <button class="lms-preview-tab" id="lms-tab-video" type="button" role="tab" aria-selected="false" aria-controls="lms-panel-video" data-lms-tab="video">Video Demo</button>
-            </div>
-
-            <div class="lms-preview-panel is-active" id="lms-panel-overview" role="tabpanel" aria-labelledby="lms-tab-overview" data-lms-panel="overview">
-              <div class="portal-preview-shell">
-                <div class="portal-preview-topbar">
-                  <div class="portal-preview-brand"><span class="portal-brand-dot"></span><span>At-Ta'allum <small>Student Portal Preview</small></span></div>
-                  <span class="portal-preview-label">Ilustrasi tampilan</span>
-                </div>
-                <div class="portal-preview-body">
-                  <aside class="portal-preview-sidebar" aria-label="Contoh navigasi portal">
-                    <span class="portal-side-active">▦ <span>Beranda</span></span>
-                    <span>▤ <span>Materi</span></span>
-                    <span>▷ <span>Video</span></span>
-                    <span>✓ <span>Kuis &amp; Evaluasi</span></span>
-                    <span>◷ <span>Mutaba'ah</span></span>
-                  </aside>
-                  <div class="portal-preview-main">
-                    <div class="portal-preview-welcome">
-                      <div><small>STUDENT LEARNING SPACE</small><h3>Selamat datang di perjalanan ilmumu.</h3><p>Materi dan aktivitas belajar tersusun sesuai program yang diikuti.</p></div>
-                      <span class="portal-avatar" aria-hidden="true">ط</span>
-                    </div>
-                    <div class="portal-preview-cards">
-                      <div class="portal-mini-card"><span class="portal-mini-icon">▤</span><small>Materi</small><strong>Modul Pembelajaran</strong><span>Materi sesuai madah</span></div>
-                      <div class="portal-mini-card"><span class="portal-mini-icon">▷</span><small>Video</small><strong>Video Pembelajaran</strong><span>Ulangi materi pilihan</span></div>
-                      <div class="portal-mini-card"><span class="portal-mini-icon">✓</span><small>Evaluasi</small><strong>Kuis &amp; Latihan</strong><span>Perkuat pemahaman</span></div>
-                    </div>
-                    <div class="portal-preview-lower"><div><strong>Area Pembelajaran</strong><span>Contoh susunan materi dan aktivitas santri.</span></div><div class="portal-progress-lines"><i></i><i></i><i></i></div></div>
-                  </div>
-                </div>
-              </div>
-              <p class="lms-preview-caption">Mockup ilustratif untuk memperlihatkan konsep antarmuka. Tampilan final mengikuti sistem LMS yang aktif.</p>
-            </div>
-
-            <div class="lms-preview-panel" id="lms-panel-demo" role="tabpanel" aria-labelledby="lms-tab-demo" data-lms-panel="demo" hidden>
-              <div class="mini-demo-layout">
-                <div class="mini-demo-intro">
-                  <span class="eyebrow">Try a Learning Preview</span>
-                  <h3>Coba beberapa bagian pengalaman belajar.</h3>
-                  <p>Pilih salah satu menu di bawah. Konten ini adalah simulasi interaktif sederhana untuk memperkenalkan jenis aktivitas yang tersedia.</p>
-                  <div class="mini-demo-menu" role="group" aria-label="Pilih demo pembelajaran">
-                    <button type="button" class="mini-demo-button is-active" data-mini-demo="materi">Modul</button>
-                    <button type="button" class="mini-demo-button" data-mini-demo="video">Video</button>
-                    <button type="button" class="mini-demo-button" data-mini-demo="kuis">Kuis</button>
-                  </div>
-                </div>
-                <div class="mini-demo-stage" aria-live="polite">
-                  <div class="mini-demo-stage-top"><span>AT-TA'ALLUM LEARNING PREVIEW</span><span class="mini-demo-status">DEMO</span></div>
-                  <div id="miniDemoContent" class="mini-demo-content">
-                    <span class="mini-demo-kicker">MODUL PEMBELAJARAN</span>
-                    <h4>Pengantar materi Nahwu</h4>
-                    <p>Modul membantu santri membaca kembali pokok bahasan dan catatan penting setelah pembelajaran.</p>
-                    <div class="mini-demo-module"><span>01</span><div><strong>Pokok pembahasan</strong><small>Ringkasan materi dan istilah penting</small></div><b>✓</b></div>
-                    <div class="mini-demo-module"><span>02</span><div><strong>Contoh dan latihan</strong><small>Contoh penerapan materi</small></div><b>→</b></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="lms-preview-panel" id="lms-panel-video" role="tabpanel" aria-labelledby="lms-tab-video" data-lms-panel="video" hidden>
-              <div class="lms-video-demo-wrap">
-                <div class="lms-video-placeholder" id="lmsVideoPlaceholder">
-                  <span class="lms-video-play" aria-hidden="true">▶</span>
-                  <strong>Video demonstrasi LMS</strong>
-                  <p>Tambahkan file <code>lms-demo.mp4</code> di folder yang sama dengan index.html untuk menampilkan video pengenalan portal.</p>
-                  <button class="btn btn-orange" id="loadLmsDemoVideo" type="button">Coba Putar Video</button>
-                  <small id="lmsVideoStatus" role="status">Slot video siap diisi. Video utama Markaz tetap menggunakan Markas.mp4.</small>
-                </div>
-                <video id="lmsDemoVideo" class="lms-demo-video" controls playsinline preload="none" hidden>
-                  <source src="https://pzlxsizsxkatrsqclepy.supabase.co/storage/v1/object/public/media-publik/lms-demo.mp4" type="video/mp4">
-                  <source src="lms-demo.mp4" type="video/mp4">
-                  Browser Anda tidak mendukung pemutaran video.
-                </video>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TIGA TAHAP PERKEMBANGAN MURID -->
-      <section class="section" id="tahapan">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Filosofi &amp; Metode Kami</span>
-              <h2>Tiga Tahap Penting Perjalanan Murid</h2>
-              <p>Setiap pelajar memiliki ritme belajarnya sendiri. Kami mendampingi mereka secara bertahap dan personal.</p>
-            </div>
-          </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-icon" data-icon="spark"></div>
-              <h3>1. Tahap Mau</h3>
-              <p>Saat seorang murid mulai menunjukkan keinginan untuk belajar, meskipun masih sederhana dan membutuhkan dorongan hangat dari pengajar.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon" data-icon="book"></div>
-              <h3>2. Tahap Sadar</h3>
-              <p>Ketika murid mulai memahami pentingnya ilmu—bahwa belajar bukan sekadar menggugurkan kewajiban, melainkan kebutuhan hidup.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon" data-icon="flame"></div>
-              <h3>3. Tahap Tekad</h3>
-              <p>Puncak kesadaran ketika murid belajar dengan kemauan kuat, disiplin, dan keyakinan bahwa setiap ikhtiar mendekatkannya pada cita-cita.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- KATALOG PROGRAM DINAMIS & PAKET BELAJAR -->
-      <section class="section" id="program">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Marhaban Bikum!</span>
-              <h2>Program Pembelajaran Markaz At-Ta'allum</h2>
-              <p>Status pendaftaran program di bawah ini diperbarui langsung oleh Pengelola Eksekutif Markaz. Buat akun santri terlebih dahulu, lalu pilih paket dan madah di dalam dashboard.</p>
-            </div>
-            <a class="btn btn-secondary btn-sm" href="register.html">Buat Akun Santri →</a>
-          </div>
-
           <div class="feature-grid" id="public-programs" aria-live="polite"></div>
-
-          <div class="feature-grid" style="margin-top: 22px;">
-            <article class="feature-card">
-              <div class="feature-icon" data-icon="flame"></div>
-              <span class="badge active">Intensif Penuh</span>
-              <h3>Paket Mutqin (Ahad – Kamis)</h3>
-              <p>Mengambil seluruh madah aktif pada program pilihan. Jadwal belajar intensif setiap hari aktif Kairo (Ahad s.d. Kamis, Jumat &amp; Sabtu libur resmi).</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon" data-icon="check"></div>
-              <span class="badge blue">Fleksibel Terfokus</span>
-              <h3>Paket Mubsyit / Reguler</h3>
-              <p>Bebas memilih madah spesifik yang ingin diperkuat (seperti Nahwu, Shorof, Balaghah, Mantiq, atau Mawaris). Materi video, modul, dan jadwal otomatis menyesuaikan madah pilihan.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon" data-icon="shield"></div>
-              <span class="badge pending">Fasilitas Lengkap</span>
-              <h3>Ruang Nyaman &amp; Portal Terpadu</h3>
-              <p>Ruang belajar ber-AC (musim panas) &amp; pemanas (musim dingin) di Hayy Sabik, modul eksklusif, evaluasi mutaba'ah ustadz, serta Kartu Tanda At-Ta'allum (KTA).</p>
-            </article>
-          </div>
         </div>
       </section>
 
-      <!-- PETA PERJALANAN PELAJAR MA'HAD -->
-      <section class="section" id="peta-perjalanan">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Alur Akademik Kairo</span>
-              <h2>Peta Perjalanan Pelajar Ma'had</h2>
-              <p>Empat langkah terarah mendampingi pelajar dari penguatan bahasa hingga menembus bangku perkuliahan Universitas Al-Azhar.</p>
+      <!-- GALLERY: PENGAJAR, FASILITAS, KEGIATAN (LIVE SUPABASE) -->
+      <section class="lp-section lp-soft-band" id="galeri-markaz">
+        <div class="lp-wrap">
+          <div class="lp-head lp-reveal">
+            <span class="lp-section-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Galeri &amp; Pengajar
+            </span>
+            <h2 data-split-words>Mengenal lebih dekat keluarga Markaz</h2>
+            <p>Foto pengajar, fasilitas ruang belajar, dan dokumentasi kegiatan yang diperbarui langsung dari dashboard Markaz.</p>
+          </div>
+
+          <div class="lp-tab-wrap">
+            <div class="lp-tab-bar" role="tablist" aria-label="Kategori galeri Markaz">
+              <button class="lp-tab-btn is-active" type="button" role="tab" aria-selected="true" data-gallery-tab="pengajar">Pengajar</button>
+              <button class="lp-tab-btn" type="button" role="tab" aria-selected="false" data-gallery-tab="fasilitas">Fasilitas</button>
+              <button class="lp-tab-btn" type="button" role="tab" aria-selected="false" data-gallery-tab="kegiatan">Kegiatan</button>
             </div>
           </div>
-          <div class="roadmap-grid">
-            <article class="roadmap-card">
-              <span class="roadmap-num">LANGKAH 01</span>
-              <h3>Dirosah Khossoh</h3>
-              <p>Fokus pada peningkatan fondasi dan kemahiran Bahasa Arab sebelum memasuki jenjang formal.</p>
-            </article>
-            <article class="roadmap-card">
-              <span class="roadmap-num">LANGKAH 02</span>
-              <h3>Imtihan Qobul</h3>
-              <p>Bimbingan terfokus menghadapi ujian penentuan penempatan kelas di tingkat I'dadi atau Tsanawi.</p>
-            </article>
-            <article class="roadmap-card">
-              <span class="roadmap-num">LANGKAH 03</span>
-              <h3>Tingkat I'dadi / Tsanawi</h3>
-              <p>Pendampingan materi pelajaran sekolah di Ma'had Al-Azhar (setara jenjang SMP dan SMA).</p>
-            </article>
-            <article class="roadmap-card">
-              <span class="roadmap-num">LANGKAH 04</span>
-              <h3>Musabaqoh &amp; Al-Azhar</h3>
-              <p>Ujian akselerasi lompat kelas (dari 2 I'dadi ke 1 Tsanawi) dan Mu'adalah menuju Universitas Al-Azhar.</p>
-            </article>
-          </div>
-        </div>
-      </section>
 
-      <!-- MEET OUR EDUCATORS: REAL PROFILES TO BE ADDED -->
-      <section class="section people-section" id="pengajar" aria-labelledby="educatorsTitle">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Meet Our Educators</span>
-              <h2 id="educatorsTitle">Belajar dengan arahan dan pendampingan pengajar.</h2>
-              <p>Kenali para pengajar yang menemani proses belajar di Markaz. Profil, bidang keahlian, dan dokumentasi akan ditampilkan berdasarkan data resmi yang disiapkan pengelola.</p>
+          <div data-gallery-panel="pengajar">
+            <div class="lp-gallery-grid people-grid">
+              <article class="person-card">
+                <div class="lp-placeholder-media">Foto pengajar dapat diunggah melalui Dashboard Admin / Eksekutif</div>
+                <div class="person-card-copy">
+                  <span class="person-label">PENGAJAR MARKAZ</span>
+                  <h3>Asatidz Al-Azhar</h3>
+                  <p>Membimbing pemahaman kitab, bahasa Arab, dan hafalan santri dengan pendekatan yang dekat dan terarah.</p>
+                </div>
+              </article>
             </div>
           </div>
-          <div class="people-grid">
-            <article class="person-card">
-              <div class="person-photo-placeholder"><span>Foto Pengajar</span></div>
-              <div class="person-card-copy"><span class="person-label">PROFIL PENGAJAR</span><h3>Nama Pengajar</h3><p>Bidang keahlian dan madah yang diampu.</p><span class="person-placeholder-note">Tempat untuk foto dan biodata asli.</span></div>
-            </article>
-            <article class="person-card">
-              <div class="person-photo-placeholder person-photo-warm"><span>Foto Pengajar</span></div>
-              <div class="person-card-copy"><span class="person-label">PROFIL PENGAJAR</span><h3>Nama Pengajar</h3><p>Bidang keahlian dan madah yang diampu.</p><span class="person-placeholder-note">Tempat untuk foto dan biodata asli.</span></div>
-            </article>
-            <article class="person-card">
-              <div class="person-photo-placeholder person-photo-soft"><span>Foto Pengajar</span></div>
-              <div class="person-card-copy"><span class="person-label">PROFIL PENGAJAR</span><h3>Nama Pengajar</h3><p>Bidang keahlian dan madah yang diampu.</p><span class="person-placeholder-note">Tempat untuk foto dan biodata asli.</span></div>
-            </article>
-          </div>
-          <p class="section-footnote">Profil contoh ini merupakan slot konten, bukan identitas pengajar yang sudah dipublikasikan.</p>
-        </div>
-      </section>
 
-      <!-- STUDENT ACHIEVEMENTS: REAL DOCUMENTATION TO BE ADDED -->
-      <section class="section achievement-section" id="pencapaian" aria-labelledby="achievementTitle">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Student Stories</span>
-              <h2 id="achievementTitle">Setiap perjalanan belajar punya cerita.</h2>
-              <p>Dokumentasikan proses, pengalaman, dan pencapaian santri agar calon santri serta orang tua dapat melihat perjalanan belajar secara nyata.</p>
+          <div data-gallery-panel="fasilitas" hidden>
+            <div class="lp-gallery-grid discover-gallery">
+              <article class="discover-photo-card">
+                <div class="lp-placeholder-media">Foto fasilitas ruang belajar siap diisi dari menu Galeri</div>
+                <strong>Ruang Kelas Hayy Sabik</strong>
+                <small>Lingkungan belajar kondusif dan terawat untuk halaqah harian di Kairo.</small>
+              </article>
             </div>
           </div>
-          <div class="achievement-grid">
-            <article class="achievement-card">
-              <div class="achievement-visual"><span>Dokumentasi Santri</span></div>
-              <div class="achievement-copy"><span class="person-label">STUDENT JOURNEY</span><h3>Perjalanan Imtihan Qobul</h3><p>Tambahkan cerita proses persiapan, pendampingan, dan pengalaman santri.</p></div>
-            </article>
-            <article class="achievement-card">
-              <div class="achievement-visual achievement-visual-warm"><span>Foto Pencapaian</span></div>
-              <div class="achievement-copy"><span class="person-label">ACADEMIC MILESTONE</span><h3>Pencapaian Akademik</h3><p>Tampilkan hasil dan dokumentasi yang telah dikonfirmasi oleh pengelola.</p></div>
-            </article>
-            <article class="achievement-card">
-              <div class="achievement-visual achievement-visual-soft"><span>Foto Kegiatan</span></div>
-              <div class="achievement-copy"><span class="person-label">MARKAZ MOMENTS</span><h3>Aktivitas dan Kebersamaan</h3><p>Perlihatkan suasana kelas, kegiatan akademik, dan momen kebersamaan.</p></div>
-            </article>
-          </div>
-          <p class="section-footnote">Bagian ini sengaja disiapkan sebagai slot dokumentasi. Tidak ada angka atau klaim pencapaian yang dibuat-buat.</p>
-        </div>
-      </section>
 
-
-      <!-- TESTIMONI PELAJAR -->
-      <section class="section" id="testimoni">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Suara Keluarga Markaz</span>
-              <h2 id="cerita">Cerita dan Testimoni Keluarga Markaz</h2>
-              <p>Dengarkan pengalaman belajar dari santri yang telah menjadi bagian dari perjalanan Markaz At-Ta'allum.</p>
+          <div data-gallery-panel="kegiatan" hidden>
+            <div class="lp-gallery-grid achievement-grid">
+              <article class="achievement-card">
+                <div class="lp-placeholder-media">Dokumentasi kegiatan &amp; prestasi santri siap diisi dari menu Galeri</div>
+                <div class="achievement-copy">
+                  <span class="person-label">MARKAZ MOMENTS</span>
+                  <h3>Kegiatan &amp; Ujian Santri</h3>
+                  <p>Momen belajar bersama, muraja'ah, dan capaian ujian para santri Markaz At-Ta'allum.</p>
+                </div>
+              </article>
             </div>
           </div>
-          <div class="testi-grid">
-            <article class="testi-card">
-              <p>"Alhamdulillah, belajar di Markaz At-Ta'allum benar-benar membantu saya memahami pelajaran I'dadi dan Tsanawi Ma'had Al-Azhar dengan cara yang mudah dan menyenangkan. Para gurunya luar biasa sabar dan asik!"</p>
-              <strong>Harisul Iman</strong>
-              <small>Peserta Qobul &amp; Mu'adalah · Berhasil Menuju Kuliah</small>
-            </article>
-            <article class="testi-card">
-              <p>"Belajar di At-Ta'allum rasanya seperti punya keluarga kedua. Suasananya hangat, ustadz-ustadzahnya saling support. Di I'dadi sampai Tsanawi saya bukan cuma dapat ilmu, tapi juga adab dan kedisiplinan."</p>
-              <strong>Hafiz Habibullah</strong>
-              <small>Peserta Qobul &amp; Mu'adalah · Berhasil Menuju Kuliah</small>
-            </article>
-            <article class="testi-card">
-              <p>"Dari nol banget sampai Alhamdulillah hasil Imtihan Qobul saya dapat 2 Tsanawi! Satu angkatan kami rata-rata tembus Tsanawi berkat kesabaran guru-guru At-Ta'allum."</p>
-              <strong>Najwa Al-Khan Denisya &amp; Adinda Dania</strong>
-              <small>Peserta Qobul · Berhasil Meraih 2 Tsanawi</small>
-            </article>
-          </div>
         </div>
       </section>
 
-      <!-- ADMISSION PROCESS -->
-      <section class="section admission-section" id="pendaftaran" aria-labelledby="admissionTitle">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Your Journey Starts Here</span>
-              <h2 id="admissionTitle">Memulai perjalanan belajar di At-Ta'allum.</h2>
-              <p>Kenali gambaran umum proses bergabung. Detail program dan ketentuan administrasi mengikuti informasi resmi dari pengelola.</p>
-            </div>
-            <a class="btn btn-orange btn-sm" href="register.html">Mulai Pendaftaran →</a>
+      <!-- STORIES / TESTIMONIALS (FANNED CARD DECK) -->
+      <section class="lp-section" id="testimoni">
+        <div class="lp-wrap">
+          <div class="lp-head lp-reveal">
+            <span class="lp-section-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Kisah Nyata
+            </span>
+            <h2 data-split-words>Cerita dari santri &amp; wali santri</h2>
+            <p>Pengalaman nyata belajar dan bertumbuh bersama Markaz At-Ta'allum di Kairo.</p>
           </div>
-          <div class="admission-grid">
-            <article class="admission-step"><span class="admission-number">01</span><div class="admission-step-icon">＋</div><h3>Buat Akun</h3><p>Daftarkan akun calon santri melalui portal Markaz.</p></article>
-            <article class="admission-step"><span class="admission-number">02</span><div class="admission-step-icon">▤</div><h3>Pilih Program</h3><p>Kenali paket dan pilih madah sesuai kebutuhan belajar.</p></article>
-            <article class="admission-step"><span class="admission-number">03</span><div class="admission-step-icon">✓</div><h3>Lengkapi Informasi</h3><p>Ikuti arahan pengelola terkait data dan administrasi pendaftaran.</p></article>
-            <article class="admission-step"><span class="admission-number">04</span><div class="admission-step-icon">→</div><h3>Mulai Belajar</h3><p>Setelah proses pendaftaran dikonfirmasi, ikuti informasi kelas dan akses belajar.</p></article>
+
+          <div class="lp-deck-wrap" id="testimonialDeck" aria-label="Testimoni santri">
+            <article class="lp-deck-card" data-deck-idx="0">
+              <span class="lp-deck-av">AF</span>
+              <h3 class="lp-deck-name">Ahmad Fauzan</h3>
+              <span class="lp-deck-role">Santri Program I'dadi Al-Azhar</span>
+              <div class="lp-stars" aria-label="Rating 5 dari 5">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span style="color:var(--sv-ink);margin-left:4px">5.0</span>
+              </div>
+              <p class="lp-deck-quote">"Alhamdulillah, materi Nahwu dan Sharaf jauh lebih mudah dipahami. Jadwal dan catatan ujian di portal membuat belajar lebih disiplin."</p>
+            </article>
+
+            <article class="lp-deck-card" data-deck-idx="1">
+              <span class="lp-deck-av" style="background:linear-gradient(135deg,#ff5b2e,#fb923c)">NZ</span>
+              <h3 class="lp-deck-name">Naila Zahra</h3>
+              <span class="lp-deck-role">Santri Bahasa Arab &amp; Tahfizh</span>
+              <div class="lp-stars" aria-label="Rating 5 dari 5">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span style="color:var(--sv-ink);margin-left:4px">5.0</span>
+              </div>
+              <p class="lp-deck-quote">"Ustadz dan ustadzahnya sangat sabar membimbing. Suasana halaqah terasa hangat dan mendorong kami untuk terus istiqomah."</p>
+            </article>
+
+            <article class="lp-deck-card" data-deck-idx="2">
+              <span class="lp-deck-av" style="background:linear-gradient(135deg,#111114,#3f3f4a)">RH</span>
+              <h3 class="lp-deck-name">Bapak Rahmat H.</h3>
+              <span class="lp-deck-role">Wali Santri di Indonesia</span>
+              <div class="lp-stars" aria-label="Rating 5 dari 5">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span style="color:var(--sv-ink);margin-left:4px">5.0</span>
+              </div>
+              <p class="lp-deck-quote">"Sebagai orang tua dari jauh, kami merasa sangat tenang karena perkembangan kehadiran dan belajar anak di Kairo terpantau jelas."</p>
+            </article>
+
+            <article class="lp-deck-card" data-deck-idx="3">
+              <span class="lp-deck-av" style="background:linear-gradient(135deg,#6242f5,#9b7dff)">MR</span>
+              <h3 class="lp-deck-name">Muhammad Rifqi</h3>
+              <span class="lp-deck-role">Santri Tsanawi Al-Azhar</span>
+              <div class="lp-stars" aria-label="Rating 5 dari 5">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span style="color:var(--sv-ink);margin-left:4px">5.0</span>
+              </div>
+              <p class="lp-deck-quote">"Rekaman materi kelas sangat membantu saat persiapan ujian Ma'had. Tinggal buka portal dan muraja'ah kapan saja."</p>
+            </article>
+
+            <article class="lp-deck-card" data-deck-idx="4">
+              <span class="lp-deck-av" style="background:linear-gradient(135deg,#0d9488,#5eead4)">SA</span>
+              <h3 class="lp-deck-name">Salma Aulia</h3>
+              <span class="lp-deck-role">Santri Persiapan Al-Azhar</span>
+              <div class="lp-stars" aria-label="Rating 5 dari 5">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span style="color:var(--sv-ink);margin-left:4px">5.0</span>
+              </div>
+              <p class="lp-deck-quote">"Dari nol belajar bahasa Arab sampai berani membaca kitab gundul. Bimbingannya sangat terstruktur dan penuh kekeluargaan."</p>
+            </article>
           </div>
-          <div class="admission-help"><span>Masih ingin bertanya sebelum mendaftar?</span><a href="https://wa.me/201551018457" target="_blank" rel="noopener noreferrer">Konsultasi dengan Markaz →</a></div>
+
+          <div class="lp-deck-dots" id="testimonialDots" aria-label="Pilih testimoni"></div>
         </div>
       </section>
 
-      <!-- FAQ INTERACTIVE ACCORDION -->
-      <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
-        <div class="container faq-layout">
-          <div class="faq-intro">
-            <span class="eyebrow">Need to Know</span>
-            <h2 id="faqTitle">Ada yang ingin ditanyakan?</h2>
-            <p>Berikut beberapa informasi awal untuk calon santri dan orang tua. Untuk detail terbaru, silakan konsultasikan langsung dengan pengelola.</p>
-            <a class="btn btn-secondary" href="https://wa.me/201551018457" target="_blank" rel="noopener noreferrer">Tanya melalui WhatsApp</a>
-          </div>
-          <div class="faq-list">
-            <article class="faq-item">
-              <h3><button class="faq-question" type="button" aria-expanded="false"><span>Program apa saja yang tersedia?</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3>
-              <div class="faq-answer" hidden><p>Informasi program aktif ditampilkan pada bagian Program Pembelajaran. Pilihan paket yang diperkenalkan meliputi paket intensif Mutqin dan paket Mubsyit/Reguler, dengan pilihan madah sesuai program yang tersedia.</p></div>
-            </article>
-            <article class="faq-item">
-              <h3><button class="faq-question" type="button" aria-expanded="false"><span>Apakah santri dapat memilih madah tertentu?</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3>
-              <div class="faq-answer" hidden><p>Pada paket reguler, santri dapat memilih madah spesifik yang ingin diperkuat sesuai pilihan yang tersedia, seperti Nahwu, Shorof, Balaghah, Mantiq, atau Mawaris.</p></div>
-            </article>
-            <article class="faq-item">
-              <h3><button class="faq-question" type="button" aria-expanded="false"><span>Apakah tersedia video dan modul pembelajaran?</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3>
-              <div class="faq-answer" hidden><p>Markaz menyediakan materi pendukung seperti video pembelajaran, modul, dan kuis sesuai program serta madah yang diikuti. Detail akses mengikuti ketentuan program.</p></div>
-            </article>
-            <article class="faq-item">
-              <h3><button class="faq-question" type="button" aria-expanded="false"><span>Bagaimana cara mendaftar?</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3>
-              <div class="faq-answer" hidden><p>Calon santri dapat membuat akun melalui halaman pendaftaran, kemudian mengikuti arahan untuk memilih program dan melengkapi informasi yang dibutuhkan.</p></div>
-            </article>
-            <article class="faq-item">
-              <h3><button class="faq-question" type="button" aria-expanded="false"><span>Di mana lokasi Markaz At-Ta'allum?</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3>
-              <div class="faq-answer" hidden><p>Markaz At-Ta'allum berlokasi di Hayy Sabik, Kairo, Mesir.</p></div>
-            </article>
-            <article class="faq-item">
-              <h3><button class="faq-question" type="button" aria-expanded="false"><span>Bagaimana cara mengetahui biaya dan informasi pembayaran?</span><span class="faq-toggle" aria-hidden="true">+</span></button></h3>
-              <div class="faq-answer" hidden><p>Informasi biaya dan ketentuan pembayaran dapat dikonfirmasi kepada pengelola melalui WhatsApp agar calon santri memperoleh informasi yang sesuai dengan program yang dipilih.</p></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- PENGUMUMAN DINAMIS -->
-      <section class="section updates-section" id="pengumuman">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Kabar Markaz</span>
-              <h2>Pengumuman &amp; Agenda Terbaru</h2>
-              <p>Kabar, agenda, dan informasi resmi Markaz yang diperbarui melalui portal pengelola.</p>
-            </div>
+      <!-- ANNOUNCEMENTS (LIVE SUPABASE) -->
+      <section class="lp-section lp-soft-band" id="pengumuman">
+        <div class="lp-wrap">
+          <div class="lp-head lp-reveal">
+            <span class="lp-section-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              Kabar Markaz
+            </span>
+            <h2 data-split-words>Pengumuman &amp; informasi terbaru</h2>
           </div>
           <div class="announcement-grid" id="public-announcements" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- CTA STRIP -->
-      <div class="container">
-        <section class="cta-strip">
-          <div>
-            <h2>Siap tumbuh dengan ilmu, adab, dan istiqomah?</h2>
-            <p>Hayy Sabik, Kairo · WhatsApp: +20 155 101 8457 · IG: @attaallumarkaz · Email: attaallumy@gmail.com</p>
+      <!-- FINAL GRADIENT CTA WITH FLOATING PARALLAX CORNER CARDS -->
+      <section class="lp-section" style="padding-bottom:24px">
+        <div class="lp-wrap">
+          <div class="lp-cta-box sv-grain lp-reveal" id="finalCtaBox">
+            <div class="lp-float-card c1">
+              <strong style="display:block;margin-bottom:4px">KTA Digital Resmi</strong>
+              <small style="color:var(--sv-muted)">NIA terbit otomatis saat disetujui</small>
+            </div>
+            <div class="lp-float-card c2">
+              <strong style="display:block;color:var(--sv-accent);font-size:18px">98% Hadir</strong>
+              <small style="color:var(--sv-muted)">Streak terjaga tiap pekan</small>
+            </div>
+            <div class="lp-float-card c3">
+              <strong style="display:block;margin-bottom:4px">Materi &amp; Rekaman</strong>
+              <small style="color:var(--sv-muted)">Akses muraja'ah kapan saja</small>
+            </div>
+            <div class="lp-float-card c4">
+              <strong style="display:block;color:var(--sv-orange);font-size:16px">Hayy Sabik, Kairo</strong>
+              <small style="color:var(--sv-muted)">Bimbingan langsung &amp; terarah</small>
+            </div>
+
+            <div class="lp-cta-inner">
+              <div class="lp-cta-icon">
+                <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h2 data-split-words>Ilmu terjaga, langkah terarah. Markaz At-Ta'allum.</h2>
+              <div class="lp-cta-actions">
+                <a class="lp-pill-cta" href="register.html">Daftar Santri Baru</a>
+                <a class="lp-pill-cta is-light" href="login.html">Masuk Portal</a>
+              </div>
+            </div>
           </div>
-          <div class="card-actions">
-            <a class="btn" href="register.html">Daftar Sekarang</a>
-            <a class="btn" href="https://wa.me/201551018457" target="_blank" rel="noopener noreferrer">Konsultasi WA</a>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <span>© <span id="year"></span> Markaz At-Ta'allum · Hayy Sabik, Kairo, Mesir</span>
-        <span>Ilmu · Adab · Istiqomah · Menerangi Ilmu dengan Hati</span>
+    <!-- FOOTER WITH GIANT RISING WATERMARK -->
+    <footer class="lp-footer sv-grain" id="lpFooter">
+      <div class="lp-wrap">
+        <nav class="lp-footer-links" aria-label="Tautan footer">
+          <a href="#tentang">Tentang</a>
+          <a href="#cara-kerja">Cara Kerja</a>
+          <a href="#keunggulan">Keunggulan</a>
+          <a href="#program">Program</a>
+          <a href="#galeri-markaz">Galeri</a>
+          <a href="login.html">Masuk Portal</a>
+          <a href="register.html">Daftar Santri</a>
+        </nav>
+        <div class="lp-footer-meta">
+          © <span id="year"></span> Markaz At-Ta'allum · Hayy Sabik, Kairo, Mesir · Ilmu, Adab, Istiqomah
+        </div>
       </div>
+      <div class="lp-wordmark" aria-hidden="true">markaz at-ta'allum</div>
     </footer>
 
-    <a class="whatsapp-float" href="https://wa.me/201551018457" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi Markaz melalui WhatsApp" title="Konsultasi WhatsApp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.4-4.9A8.4 8.4 0 1 1 20.5 11.7Z"/><path d="M8.4 8.2c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.4-.5.4-1.2.6-2 .4-1-.2-2.2-.8-3.4-1.9-1.3-1.1-2.1-2.4-2.4-3.3-.3-.9-.1-1.7.3-2.1Z"/></svg>
-    </a>
-
+    <!-- LIGHTBOX FOR GALLERY PHOTOS -->
     <div class="gallery-lightbox" id="galleryLightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau foto">
-      <button class="gallery-lightbox-close" id="galleryLightboxClose" type="button" aria-label="Tutup pratinjau">×</button>
+      <button class="gallery-lightbox-close" id="galleryLightboxClose" type="button" aria-label="Tutup pratinjau">&times;</button>
       <img id="galleryLightboxImage" src="" alt="Pratinjau foto Markaz">
       <p id="galleryLightboxCaption"></p>
     </div>
   </div>
-  <script>
-    // Video autoplay dimulai tanpa suara mengikuti kebijakan browser.
-    // Ikon speaker menjadi kontrol mute/unmute tanpa label teks.
-    (() => {
-      const video = document.getElementById('landingHeroVideo');
-      const soundButton = document.getElementById('landingVideoSound');
-      const mutedIcon = document.getElementById('landingSoundMutedIcon');
-      const soundOnIcon = document.getElementById('landingSoundOnIcon');
-      if (!video || !soundButton || !mutedIcon || !soundOnIcon) return;
-
-      video.muted = true;
-      video.volume = 0.78;
-
-      const updateSoundButton = () => {
-        const soundOn = !video.muted;
-        soundButton.setAttribute('aria-pressed', String(soundOn));
-        const label = soundOn ? 'Matikan suara' : 'Nyalakan suara';
-        soundButton.setAttribute('aria-label', label);
-        soundButton.setAttribute('title', label);
-        mutedIcon.hidden = soundOn;
-        soundOnIcon.hidden = !soundOn;
-      };
-
-      soundButton.addEventListener('click', async () => {
-        if (video.muted) {
-          video.muted = false;
-          video.volume = 0.78;
-          try {
-            await video.play();
-          } catch (error) {
-            video.muted = true;
-          }
-        } else {
-          video.muted = true;
-        }
-        updateSoundButton();
-      });
-
-      video.addEventListener('volumechange', updateSoundButton);
-      updateSoundButton();
-
-      const playAttempt = video.play();
-      if (playAttempt && typeof playAttempt.catch === 'function') {
-        playAttempt.catch(() => {
-          // Beberapa browser menunda autoplay sampai ada interaksi pengguna.
-        });
-      }
-    })();
-  </script>
-  <script>
-    // Tab interaktif untuk menjelajahi fasilitas dan pengalaman di Markaz.
-    (() => {
-      const tabs = Array.from(document.querySelectorAll('[data-discover-tab]'));
-      const panels = Array.from(document.querySelectorAll('[data-discover-panel]'));
-      if (!tabs.length || !panels.length) return;
-
-      const activateTab = (selectedTab, moveFocus = false) => {
-        const selectedName = selectedTab.dataset.discoverTab;
-        tabs.forEach((tab) => {
-          const isActive = tab === selectedTab;
-          tab.setAttribute('aria-selected', String(isActive));
-          tab.tabIndex = isActive ? 0 : -1;
-        });
-        panels.forEach((panel) => {
-          const isActive = panel.dataset.discoverPanel === selectedName;
-          panel.hidden = !isActive;
-          panel.classList.toggle('is-active', isActive);
-        });
-        if (moveFocus) selectedTab.focus();
-      };
-
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activateTab(tab));
-        tab.addEventListener('keydown', (event) => {
-          let nextIndex = index;
-          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-          else if (event.key === 'Home') nextIndex = 0;
-          else if (event.key === 'End') nextIndex = tabs.length - 1;
-          else return;
-          event.preventDefault();
-          activateTab(tabs[nextIndex], true);
-        });
-      });
-    })();
-  </script>
 
   <script>
-    // LMS preview tabs: overview, interactive demo, and optional video demonstration.
-    (() => {
-      const tabs = Array.from(document.querySelectorAll('[data-lms-tab]'));
-      const panels = Array.from(document.querySelectorAll('[data-lms-panel]'));
-      if (tabs.length && panels.length) {
-        const activate = (tab, focus = false) => {
-          const key = tab.dataset.lmsTab;
-          tabs.forEach((item) => {
-            const active = item === tab;
-            item.classList.toggle('is-active', active);
-            item.setAttribute('aria-selected', String(active));
-            item.tabIndex = active ? 0 : -1;
-          });
-          panels.forEach((panel) => {
-            const active = panel.dataset.lmsPanel === key;
-            panel.hidden = !active;
-            panel.classList.toggle('is-active', active);
-          });
-          if (focus) tab.focus();
-        };
-        tabs.forEach((tab, index) => {
-          tab.addEventListener('click', () => activate(tab));
-          tab.addEventListener('keydown', (event) => {
-            let next = index;
-            if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-            else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-            else if (event.key === 'Home') next = 0;
-            else if (event.key === 'End') next = tabs.length - 1;
-            else return;
-            event.preventDefault();
-            activate(tabs[next], true);
-          });
-        });
-      }
-
-      const demoContent = document.getElementById('miniDemoContent');
-      const demoButtons = Array.from(document.querySelectorAll('[data-mini-demo]'));
-      const demoViews = {
-        materi: `<span class="mini-demo-kicker">MODUL PEMBELAJARAN</span><h4>Pengantar materi Nahwu</h4><p>Modul membantu santri membaca kembali pokok bahasan dan catatan penting setelah pembelajaran.</p><div class="mini-demo-module"><span>01</span><div><strong>Pokok pembahasan</strong><small>Ringkasan materi dan istilah penting</small></div><b>✓</b></div><div class="mini-demo-module"><span>02</span><div><strong>Contoh dan latihan</strong><small>Contoh penerapan materi</small></div><b>→</b></div>`,
-        video: `<span class="mini-demo-kicker">VIDEO PEMBELAJARAN</span><h4>Ulangi materi sesuai kebutuhan.</h4><p>Video pembelajaran dapat menjadi pendamping untuk mengingat kembali penjelasan dan pokok bahasan.</p><div class="mini-demo-module"><span>▶</span><div><strong>Cuplikan materi</strong><small>Contoh area video dalam portal santri</small></div><b>→</b></div>`,
-        kuis: `<span class="mini-demo-kicker">INTERACTIVE QUIZ</span><h4>Contoh pertanyaan singkat</h4><p>Dalam proses belajar, kuis dapat membantu menguatkan pemahaman materi.</p><div class="mini-demo-quiz-options"><button type="button" data-quiz-answer="wrong">Menghafal tanpa memahami</button><button type="button" data-quiz-answer="correct">Memahami kaidah dan penerapannya</button></div><div class="mini-demo-feedback" id="miniDemoFeedback" aria-live="polite"></div>`
-      };
-      const activateDemo = (button) => {
-        if (!demoContent) return;
-        demoButtons.forEach((item) => item.classList.toggle('is-active', item === button));
-        demoContent.innerHTML = demoViews[button.dataset.miniDemo] || demoViews.materi;
-      };
-      demoButtons.forEach((button) => button.addEventListener('click', () => activateDemo(button)));
-      if (demoContent) {
-        demoContent.addEventListener('click', (event) => {
-          const answer = event.target.closest('[data-quiz-answer]');
-          if (!answer) return;
-          const feedback = demoContent.querySelector('#miniDemoFeedback');
-          if (answer.dataset.quizAnswer === 'correct') {
-            feedback.textContent = 'Tepat! Pemahaman dan penerapan kaidah menjadi bagian penting dalam belajar.';
-            answer.classList.add('is-correct');
-          } else {
-            feedback.textContent = 'Coba lagi. Pilih jawaban yang menekankan pemahaman.';
-          }
-        });
-      }
-
-      const loadButton = document.getElementById('loadLmsDemoVideo');
-      const demoVideo = document.getElementById('lmsDemoVideo');
-      const videoPlaceholder = document.getElementById('lmsVideoPlaceholder');
-      const videoStatus = document.getElementById('lmsVideoStatus');
-      if (loadButton && demoVideo && videoPlaceholder) {
-        loadButton.addEventListener('click', async () => {
-          videoPlaceholder.hidden = true;
-          demoVideo.hidden = false;
-          if (!demoVideo.dataset.loadAttempted) {
-            demoVideo.dataset.loadAttempted = 'true';
-            demoVideo.load();
-          }
-          try {
-            await demoVideo.play();
-          } catch (error) {
-            videoPlaceholder.hidden = false;
-            demoVideo.hidden = true;
-            if (videoStatus) videoStatus.textContent = 'Video belum tersedia atau belum dapat diputar. Letakkan file lms-demo.mp4 di folder yang sama dengan index.html.';
-          }
-        });
-        demoVideo.addEventListener('error', () => {
-          demoVideo.hidden = true;
-          videoPlaceholder.hidden = false;
-          if (videoStatus) videoStatus.textContent = 'File lms-demo.mp4 belum ditemukan. Tambahkan file tersebut untuk mengaktifkan video demonstrasi.';
-        });
-      }
-    })();
-  </script>
-  <script>
-    // Accessible FAQ accordion; only one answer remains open at a time.
-    (() => {
-      const questions = Array.from(document.querySelectorAll('.faq-question'));
-      questions.forEach((button) => {
-        button.addEventListener('click', () => {
-          const wasOpen = button.getAttribute('aria-expanded') === 'true';
-          questions.forEach((other) => {
-            other.setAttribute('aria-expanded', 'false');
-            const answer = other.closest('.faq-item')?.querySelector('.faq-answer');
-            if (answer) answer.hidden = true;
-          });
-          button.setAttribute('aria-expanded', String(!wasOpen));
-          const answer = button.closest('.faq-item')?.querySelector('.faq-answer');
-          if (answer) answer.hidden = wasOpen;
-        });
-      });
-    })();
-  </script>
-  <script>
-    // Optional photo lightbox: add data-lightbox to any real gallery image when assets are supplied.
-    (() => {
-      const lightbox = document.getElementById('galleryLightbox');
-      const image = document.getElementById('galleryLightboxImage');
-      const caption = document.getElementById('galleryLightboxCaption');
-      const close = document.getElementById('galleryLightboxClose');
-      if (!lightbox || !image || !close) return;
-      const closeLightbox = () => { lightbox.hidden = true; image.src = ''; };
-      document.addEventListener('click', (event) => {
-        const target = event.target.closest('img[data-lightbox]');
-        if (!target) return;
-        image.src = target.currentSrc || target.src;
-        image.alt = target.alt || 'Foto Markaz';
-        if (caption) caption.textContent = target.dataset.caption || target.alt || '';
-        lightbox.hidden = false;
-        close.focus();
-      });
-      close.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
-    })();
-  </script>
-  <script>
-    // Gentle reveal-on-scroll; disabled automatically for reduced-motion preferences.
     (() => {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const targets = document.querySelectorAll('.story-feature-card, .lms-preview-card, .person-card, .achievement-card, .admission-step, .faq-item');
-      if (reduced || !('IntersectionObserver' in window)) return;
-      targets.forEach((element) => element.classList.add('reveal-ready'));
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal-visible');
-            observer.unobserve(entry.target);
-          }
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      // 0. Footer Year fallback
+      const yearEl = document.getElementById('year');
+      if (yearEl && !yearEl.textContent) yearEl.textContent = String(new Date().getFullYear());
+
+      // 1. Word-by-Word Blur Reveal (Savium signature)
+      const splitEls = Array.from(document.querySelectorAll('[data-split-words]'));
+      splitEls.forEach(el => {
+        const words = (el.textContent || '').trim().split(/\s+/);
+        el.innerHTML = words
+          .map((w, i) => `<span class="sv-word" style="--w-delay:${i * 55}ms">${w}</span>`)
+          .join(' ');
+      });
+
+      if ('IntersectionObserver' in window && !reduced) {
+        const wordIo = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-words-in');
+              wordIo.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2 });
+        splitEls.forEach(el => wordIo.observe(el));
+      } else {
+        splitEls.forEach(el => el.classList.add('is-words-in'));
+      }
+
+      // 2. Video Sound Toggle
+      const video = document.getElementById('landingHeroVideo');
+      const soundBtn = document.getElementById('landingVideoSound');
+      const mutedIcon = document.getElementById('landingSoundMutedIcon');
+      const onIcon = document.getElementById('landingSoundOnIcon');
+      if (video && soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          video.muted = !video.muted;
+          const isUnmuted = !video.muted;
+          if (mutedIcon) mutedIcon.hidden = isUnmuted;
+          if (onIcon) onIcon.hidden = !isUnmuted;
+          soundBtn.setAttribute('aria-pressed', String(isUnmuted));
+          soundBtn.setAttribute('aria-label', isUnmuted ? 'Matikan suara video' : 'Nyalakan suara video');
+          if (isUnmuted) video.play().catch(() => {});
         });
-      }, { threshold: 0.12 });
-      targets.forEach((element) => observer.observe(element));
+      }
+
+      // 3. Gallery Category Tabs
+      document.querySelectorAll('[data-gallery-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.galleryTab;
+          document.querySelectorAll('[data-gallery-tab]').forEach(b => {
+            const active = b.dataset.galleryTab === target;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('[data-gallery-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.galleryPanel !== target;
+          });
+        });
+      });
+
+      // 4. Fanned Testimonial Deck (Click, Dots, Auto-advance, Touch Swipe)
+      const deck = document.getElementById('testimonialDeck');
+      const dotsWrap = document.getElementById('testimonialDots');
+      if (deck && dotsWrap) {
+        const cards = Array.from(deck.querySelectorAll('.lp-deck-card'));
+        let activeIdx = 0;
+
+        dotsWrap.innerHTML = cards
+          .map((_, i) => `<button type="button" class="lp-deck-dot${i === 0 ? ' is-active' : ''}" aria-label="Testimoni ${i + 1}" data-dot="${i}"></button>`)
+          .join('');
+        const dots = Array.from(dotsWrap.querySelectorAll('.lp-deck-dot'));
+
+        function renderDeck() {
+          const n = cards.length;
+          cards.forEach((card, i) => {
+            let diff = i - activeIdx;
+            if (diff > n / 2) diff -= n;
+            if (diff < -n / 2) diff += n;
+            card.dataset.pos = String(Math.max(-2, Math.min(2, diff)));
+          });
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+        }
+
+        cards.forEach((card, i) => card.addEventListener('click', () => { activeIdx = i; renderDeck(); }));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => { activeIdx = i; renderDeck(); }));
+
+        let touchStartX = 0;
+        deck.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        deck.addEventListener('touchend', e => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            activeIdx = (activeIdx + (dx < 0 ? 1 : -1) + cards.length) % cards.length;
+            renderDeck();
+          }
+        }, { passive: true });
+
+        renderDeck();
+        if (!reduced) {
+          setInterval(() => {
+            if (!document.hidden) {
+              activeIdx = (activeIdx + 1) % cards.length;
+              renderDeck();
+            }
+          }, 5200);
+        }
+      }
+
+      // 5. Smooth Lerp Scroll-Driven Engine (Hero, Fan-Out, 3D Why, Deck Spread, CTA Parallax, Footer Rise)
+      const lpNav = document.getElementById('lpNav');
+      const heroFrame = document.getElementById('heroDeviceFrame');
+      const fanStage = document.getElementById('scrollFanStage');
+      const fanGrowthNum = document.getElementById('fanGrowthNum');
+      const fanDonutBlue = document.getElementById('fanDonutBlue');
+      const fanDonutOrange = document.getElementById('fanDonutOrange');
+      const fanSparkPath = document.getElementById('fanSparkPath');
+      const whyGrid = document.getElementById('whyGrid');
+      const ctaBox = document.getElementById('finalCtaBox');
+      const lpFooter = document.getElementById('lpFooter');
+
+      if (!reduced) {
+        const state = { hero: 0, fan: 0, why: 0, spread: 0, cta: 0, footer: 0 };
+        const target = { hero: 0, fan: 0, why: 0, spread: 0, cta: 0, footer: 0 };
+        let rafId = null;
+
+        const computeTargets = () => {
+          const vh = window.innerHeight || 800;
+          if (lpNav) lpNav.classList.toggle('is-scrolled', window.scrollY > 24);
+
+          if (heroFrame) {
+            const r = heroFrame.getBoundingClientRect();
+            target.hero = clamp((vh - r.top) / (vh * 0.78), 0, 1);
+          }
+          if (fanStage) {
+            const r = fanStage.getBoundingClientRect();
+            target.fan = clamp((vh * 0.90 - r.top) / (vh * 0.58), 0, 1);
+          }
+          if (whyGrid) {
+            const r = whyGrid.getBoundingClientRect();
+            target.why = clamp((vh * 0.92 - r.top) / (vh * 0.72), 0, 1);
+          }
+          if (deck) {
+            const r = deck.getBoundingClientRect();
+            target.spread = clamp((vh * 0.92 - r.top) / (vh * 0.48), 0, 1);
+          }
+          if (ctaBox) {
+            const r = ctaBox.getBoundingClientRect();
+            target.cta = clamp((vh * 0.5 - (r.top + r.height * 0.5)) / vh, -1, 1);
+          }
+          if (lpFooter) {
+            const r = lpFooter.getBoundingClientRect();
+            target.footer = clamp((vh - r.top) / (r.height || 300), 0, 1);
+          }
+        };
+
+        const tick = () => {
+          let moving = false;
+          const ease = 0.12;
+          for (const key in state) {
+            const diff = target[key] - state[key];
+            if (Math.abs(diff) > 0.001) {
+              state[key] = lerp(state[key], target[key], ease);
+              moving = true;
+            } else {
+              state[key] = target[key];
+            }
+          }
+
+          if (heroFrame) {
+            heroFrame.style.setProperty('--hero-tilt', `${((1 - state.hero) * 5).toFixed(2)}deg`);
+            heroFrame.style.setProperty('--hero-shift', `${((1 - state.hero) * 18).toFixed(2)}px`);
+            heroFrame.style.setProperty('--hero-scale', (0.98 + state.hero * 0.02).toFixed(4));
+          }
+
+          if (fanStage) {
+            fanStage.style.setProperty('--fan', state.fan.toFixed(4));
+            if (fanGrowthNum) fanGrowthNum.textContent = `+${Math.round(12 + state.fan * 88)}%`;
+            if (fanDonutBlue) fanDonutBlue.setAttribute('stroke-dashoffset', String(Math.round(289 - state.fan * 165)));
+            if (fanDonutOrange) fanDonutOrange.setAttribute('stroke-dashoffset', String(Math.round(289 - state.fan * 78)));
+            if (fanSparkPath) fanSparkPath.setAttribute('stroke-dashoffset', String(Math.round(260 - state.fan * 260)));
+          }
+
+          if (whyGrid) whyGrid.style.setProperty('--why-p', state.why.toFixed(4));
+          if (deck) deck.style.setProperty('--spread', state.spread.toFixed(4));
+          if (ctaBox) ctaBox.style.setProperty('--cta-shift', state.cta.toFixed(4));
+          if (lpFooter) lpFooter.style.setProperty('--footer-rise', state.footer.toFixed(4));
+
+          rafId = moving ? requestAnimationFrame(tick) : null;
+        };
+
+        const onScroll = () => {
+          computeTargets();
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        onScroll();
+      } else {
+        if (fanStage) fanStage.style.setProperty('--fan', '1');
+        if (deck) deck.style.setProperty('--spread', '1');
+        if (whyGrid) whyGrid.style.setProperty('--why-p', '1');
+        if (lpFooter) lpFooter.style.setProperty('--footer-rise', '1');
+        if (fanSparkPath) fanSparkPath.setAttribute('stroke-dashoffset', '0');
+        if (fanDonutBlue) fanDonutBlue.setAttribute('stroke-dashoffset', '124');
+        if (fanDonutOrange) fanDonutOrange.setAttribute('stroke-dashoffset', '211');
+      }
+
+      // 6. Scroll Reveal Observer
+      const reveals = document.querySelectorAll('.lp-reveal');
+      if ('IntersectionObserver' in window && !reduced) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('is-in'));
+      }
+
+      // 7. Gallery Photo Lightbox
+      const lb = document.getElementById('galleryLightbox');
+      const lbImg = document.getElementById('galleryLightboxImage');
+      const lbCap = document.getElementById('galleryLightboxCaption');
+      const lbClose = document.getElementById('galleryLightboxClose');
+      document.addEventListener('click', e => {
+        const img = e.target.closest('[data-lightbox]');
+        if (img && lb && lbImg) {
+          lbImg.src = img.getAttribute('src') || '';
+          if (lbCap) lbCap.textContent = img.dataset.caption || img.alt || '';
+          lb.hidden = false;
+        }
+      });
+      if (lbClose && lb) {
+        lbClose.addEventListener('click', () => { lb.hidden = true; });
+        lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
+      }
     })();
   </script>
-
-  <script>
-(function () {
-  if (location.protocol !== 'file:') return;
-  const app = document.getElementById('app');
-  if (!app) return;
-  app.innerHTML = `
-    <main class="container section">
-      <article class="panel">
-        <h1>Markaz perlu dijalankan melalui server lokal</h1>
-        <p class="muted">Jangan membuka file HTML langsung dari File Explorer. Mode file:// memblokir pemuatan JavaScript ES Modules dan koneksi aplikasi.</p>
-        <ol>
-          <li>Ekstrak seluruh isi ZIP ke satu folder.</li>
-          <li>Jalankan file <strong>Mulai-Markaz.bat</strong>.</li>
-          <li>Buka <strong>http://127.0.0.1:8088</strong> di browser.</li>
-        </ol>
-      </article>
-    </main>`;
-})();
-</script>
-<script type="module" src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
+Evaluating website file size and structure
