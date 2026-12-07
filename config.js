@@ -1,3 +1,4 @@
+
 import { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-client.js';
 import * as tus from 'https://esm.sh/tus-js-client@4.3.1';
 
@@ -516,7 +517,7 @@ async function persistDiff(before, after) {
       if (error) throw new Error(`Gagal menghapus data ${spec.table}: ${error.message}`);
     }
   }
- for (const name of WRITE_ORDER) {
+  for (const name of WRITE_ORDER) {
     const spec = TABLE_MAP[name], oldRows = before.tables[name] || [], oldMap = new Map(oldRows.map(row => [row.id,row]));
     for (const row of after.tables[name] || []) {
       const old = oldMap.get(row.id);
@@ -542,7 +543,8 @@ async function persistDiff(before, after) {
       if (result.error) throw new Error(`Gagal menyimpan ${spec.table}: ${result.error.message}`);
     }
   }
-  
+}
+
 export function mutateDatabase(mutator, expectedRevision) {
   if (!databaseCache) throw new Error('Database belum dimuat.');
   if (writeFailure) throw new Error('Penyimpanan sebelumnya gagal. Muat ulang halaman sebelum mengubah data lagi.');
@@ -833,10 +835,12 @@ export async function createBackup(includeMedia = false) {
   await flushDatabaseWrites();
   return {application:'markaz-at-taallum-lms',version:SCHEMA_VERSION,exportedAt:now(),database:clone(getDatabase()),media:[],mediaStoredInSupabase:true};
 }
-  export async function deleteTeacherPermanent(teacherId) {
+
+export async function deleteTeacherPermanent(teacherId) {
   requireRole('executive', 'admin');
   await flushDatabaseWrites();
   const { data, error } = await supabase.rpc('markaz_hapus_guru', { p_id_guru: teacherId });
   if (error) throw new Error(`Gagal menghapus guru: ${error.message}`);
   return data;
 }
+Debugging syntax error location
