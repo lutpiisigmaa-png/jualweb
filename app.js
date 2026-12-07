@@ -763,8 +763,8 @@ function announcementsSection(db, editable = false) {
 }
 function schedulesSection(user, db) {
   const today = cairoDate();
-  const upcomingSessions = (db.tables.sessionSchedules || [])
-    .filter(s => s.active && s.date >= today)
+  const matchedSessions = (db.tables.sessionSchedules || [])
+    .filter(s => s.active)
     .filter(s => {
       if (user.role === 'student') {
         return getActiveEnrollments(user.id, db).some(enr =>
@@ -778,11 +778,19 @@ function schedulesSection(user, db) {
           db.tables.assignments.some(a => a.teacherId === user.id && a.active && a.programId === s.programId && a.subjectId === s.subjectId);
       }
       return true;
-    })
-    .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime))
-    .slice(0, 24);
+    });
 
-  const sessionCards = upcomingSessions.map(s => `<article class="schedule-card"><div class="schedule-time"><strong>${e(s.dayName || DAYS[weekday(s.date)])}</strong><span>${e(s.startTime)}</span><small>s.d. ${e(s.endTime)} · ${e(formatDate(s.date))}</small></div><div>${badge('blue', s.programName || byId(db.tables.programs, s.programId)?.name || 'Program')} ${s.sessionType && s.sessionType !== 'Kelas' ? badge('pending', s.sessionType) : ''}<h3>${e(s.subjectName || byId(db.tables.subjects, s.subjectId)?.name || 'Pertemuan')}</h3><p>${e(s.teacherName || 'Pengajar Markaz')}<br>Ruangan: ${e(s.room || '—')}</p></div></article>`);
+  const upcomingOnly = matchedSessions
+    .filter(s => s.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+
+  // Jika tidak ada jadwal >= hari ini, tampilkan 24 sesi terbaru yang sudah disinkronkan
+  const shownSessions = (upcomingOnly.length
+    ? upcomingOnly
+    : matchedSessions.sort((a, b) => b.date.localeCompare(a.date) || a.startTime.localeCompare(b.startTime))
+  ).slice(0, 24);
+
+  const sessionCards = shownSessions.map(s => `<article class="schedule-card"><div class="schedule-time"><strong>${e(s.dayName || DAYS[weekday(s.date)])}</strong><span>${e(s.startTime)}</span><small>s.d. ${e(s.endTime)} · ${e(formatDate(s.date))}</small></div><div>${badge('blue', s.programName || byId(db.tables.programs, s.programId)?.name || 'Program')} ${s.sessionType && s.sessionType !== 'Kelas' ? badge('pending', s.sessionType) : ''}<h3>${e(s.subjectName || byId(db.tables.subjects, s.subjectId)?.name || 'Pertemuan')}</h3><p>${e(s.teacherName || 'Pengajar Markaz')}<br>Ruangan: ${e(s.room || '—')}</p></div></article>`);
 
   let schedules = db.tables.schedules.filter(s => s.active && !HOLIDAYS.includes(s.weekday));
   if (user.role === 'student') schedules = schedules.filter(s => {
