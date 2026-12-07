@@ -936,7 +936,7 @@ function programManagement(db) {
 }
 function teacherManagement(db) {
   const teachers = db.tables.users.filter(user => user.role === 'teacher');
-  return `<section id="guru" class="panel">${panelHeading('Akun dan penugasan guru', 'Atur kode, jabatan, program, madah dan jadwal mengajar.', button('add-teacher', 'Tambah guru'))}<div class="table-wrap"><table><thead><tr><th>Guru / Kode</th><th>Jabatan</th><th>Penugasan aktif</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${teachers.map(teacher => `<tr><td><strong>${e(teacher.name)}</strong><br>${e(teacher.code)}<br><small>${e(teacher.email)}</small></td><td>${e(teacher.title)}</td><td>${e(db.tables.assignments.filter(a => a.teacherId === teacher.id && a.active).map(a => `${byId(db.tables.programs, a.programId)?.name}: ${byId(db.tables.subjects, a.subjectId)?.name}`).join('; ') || 'Belum ada')}</td><td>${badge(teacher.status)}</td><td><div class="table-actions">${!teacher.title.startsWith(archivePrefix) ? button('edit-teacher', 'Edit akun', teacher.id, 'btn-secondary') + button('manage-assignment', 'Penugasan', teacher.id, 'btn-secondary') + button('remove-teacher', 'Nonaktifkan', teacher.id, 'btn-danger') : 'Akun diarsipkan'}</div></td></tr>`).join('')}</tbody></table></div></section>`;
+  return `<section id="guru" class="panel">${panelHeading('Akun dan penugasan guru', 'Atur kode, jabatan, program, madah dan jadwal mengajar.', button('add-teacher', 'Tambah guru'))}<div class="table-wrap"><table><thead><tr><th>Guru / Kode</th><th>Jabatan</th><th>Penugasan aktif</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${teachers.map(teacher => `<tr><td><strong>${e(teacher.name)}</strong><br>${e(teacher.code)}<br><small>${e(teacher.email)}</small></td><td>${e(teacher.title)}</td><td>${e(db.tables.assignments.filter(a => a.teacherId === teacher.id && a.active).map(a => `${byId(db.tables.programs, a.programId)?.name}: ${byId(db.tables.subjects, a.subjectId)?.name}`).join('; ') || 'Belum ada')}</td><td>${badge(teacher.status)}</td><td><div class="table-actions">${!teacher.title.startsWith(archivePrefix) ? button('edit-teacher', 'Edit akun', teacher.id, 'btn-secondary') + button('manage-assignment', 'Penugasan', teacher.id, 'btn-secondary') + button('remove-teacher', 'Nonaktifkan', teacher.id, 'btn-secondary') : ''}${button('delete-teacher', 'Hapus', teacher.id, 'btn-danger')}</div></td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function analyticsSection(db) {
   const days = attendanceAnalytics(db);
@@ -1561,10 +1561,11 @@ function openPayInvoiceForm(invoiceId) {
     textarea('note', 'Catatan (opsional)', '', 'maxlength="1000" placeholder="Nama pengirim atau metode transfer"') +
     '<p class="file-note">Pembayaran akan berstatus menunggu verifikasi admin. Pembayaran otomatis KRIS/QRIS akan aktif setelah kredensial merchant dikonfigurasi.</p>' +
     formEnd('Kirim Konfirmasi'));
-  bindForm(view, (data, form, revision) => {
-    submitManualPayment(invoiceId, data, revision); view.close(); renderDashboard(); showToast('Konfirmasi pembayaran dikirim ke admin.', 'success');
+ bindForm(view, async (data, form, revision) => {
+    submitManualPayment(invoiceId, data, revision);
+    await flushDatabaseWrites();
+    view.close(); renderDashboard(); showToast('Konfirmasi pembayaran dikirim ke admin.', 'success');
   });
-}
 export async function saveSiteMedia(input, file = null, revision) {
   requireRole('admin', 'executive');
   const db = getDatabase();
@@ -2058,6 +2059,15 @@ async function handleAction(action, id, element) {
     case 'edit-teacher': openTeacherForm(id); break;
     case 'manage-assignment': openAssignments(id); break;
     case 'remove-teacher': if (await ask('Nonaktifkan akun guru?', 'Akses mengajar akan dinonaktifkan. Riwayat absensi, evaluasi, dan materi tetap tersimpan.', 'Nonaktifkan')) { const result = removeTeacher(id); await flushDatabaseWrites(); renderDashboard(); showToast('Akun guru dinonaktifkan; riwayat belajar tetap tersimpan.'); } break;
+    case 'delete-teacher': {
+      if (await ask('Hapus permanen akun guru?', 'Jadwal dan penugasan guru akan dihapus. Jika guru belum punya riwayat absensi/materi, akun akan dihapus permanen dari database.', 'Hapus Guru')) {
+        const res = await deleteTeacherPermanent(id);
+        await refreshDatabase();
+        renderDashboard();
+        showToast(res?.message || 'Akun guru berhasil dihapus.', 'success');
+      }
+      break;
+    }
     case 'add-schedule': openScheduleForm(); break;
     case 'edit-schedule': openScheduleForm(id); break;
     case 'schedule-assignment': openScheduleForm('', id); break;
